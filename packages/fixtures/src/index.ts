@@ -1,3 +1,4 @@
+import { adaptFixtures } from "./domain-adapter";
 import {
   parseCanonicalCents,
   parseCanonicalPpm,
@@ -201,4 +202,5 @@ export function getFixture(id: FixtureId): SyntheticFixture {
 
 export { FIXTURE_IDS };
 
-export { domainFixtures, fixtureRegistry, ruleSetRegistry } from "./domain-adapter";
+
+export const { domainFixtures, fixtureRegistry, ruleSetRegistry } = adaptFixtures(fixtures);
