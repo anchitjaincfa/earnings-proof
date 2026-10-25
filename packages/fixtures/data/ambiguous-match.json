@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "ambiguous-match",
+  "fixtureCode": "SYN-0004",
+  "synthetic": true,
+  "title": "Northline Pet Supply",
+  "subtitle": "Two synthetic invoices target one claim, so the engine must not guess.",
+  "formKind": "1120_s",
+  "formYear": 2024,
+  "accountingBasis": "accrual",
+  "ruleSet": {"id":"syn-1120s-2024","version":"1.0.0","absTolCents":"5000","relTolPpm":"1000","rounding":"half_even"},
+  "claims": [
+    {"id":"SYN-C-4001","category":"legal","counterpartyKey":"counsel","label":"One-time legal expense","amountCents":"800000","basis":"accrual"},
+    {"id":"SYN-C-4002","category":"vehicle","counterpartyKey":"owner-car","label":"Owner vehicle lease","amountCents":"1200000","basis":"accrual"}
+  ],
+  "documents": [
+    {"id":"SYN-D-4001","kind":"invoice","issuerKey":"counsel-a","independenceGroup":"vendor-a","basis":"accrual","facts":[
+      {"id":"SYN-F-4001","category":"legal","counterpartyKey":"counsel","label":"Legal invoice A","amountCents":"500000","locator":"Invoice · total"}
+    ]},
+    {"id":"SYN-D-4002","kind":"invoice","issuerKey":"counsel-b","independenceGroup":"vendor-b","basis":"accrual","facts":[
+      {"id":"SYN-F-4002","category":"legal","counterpartyKey":"counsel","label":"Legal invoice B","amountCents":"300000","locator":"Invoice · total"}
+    ]},
+    {"id":"SYN-D-4003","kind":"profit_and_loss","issuerKey":"ledger","independenceGroup":"seller-books","basis":"accrual","facts":[
+      {"id":"SYN-F-4003","category":"vehicle","counterpartyKey":"owner-car","label":"Vehicle lease","amountCents":"1200000","locator":"P&L · Vehicle"}
+    ]}
+  ],
+  "expected":{"outcome":"ambiguous","matchedCount":1,"issueCount":1,"netVarianceCents":"0","grossVarianceCents":"0"}
+}
