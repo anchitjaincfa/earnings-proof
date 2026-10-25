@@ -19,65 +19,97 @@ const vectorsPath = fileURLToPath(
 );
 const vectors = JSON.parse(readFileSync(vectorsPath, "utf8")) as Vector[];
 
-describe("independent Python oracle vectors", () => {
-  it("has a meaningful corpus", () => assert.ok(vectors.length >= 10));
+function differs(
+  implementation: (a: bigint, b: bigint, d: bigint, mode: RoundingMode) => bigint,
+): boolean {
+  return vectors.some(
+    ({ a, b, d, mode, expected }) =>
+      implementation(BigInt(a), BigInt(b), BigInt(d), mode).toString() !==
+      expected,
+  );
+}
 
-  for (const vector of vectors) {
-    it(vector.id, () => {
+describe("independent Python oracle grid", () => {
+  it("is exhaustive across signs, zero, divisors, ties, and all modes", () => {
+    assert.equal(vectors.length, 1_890);
+    assert.equal(vectors.some(({ b }) => BigInt(b) < 0n), true);
+    assert.equal(vectors.some(({ b }) => BigInt(b) === 0n), true);
+    assert.deepEqual(
+      new Set(vectors.map(({ mode }) => mode)),
+      new Set(["away", "trunc", "floor", "ceil", "half_up", "half_even"]),
+    );
+    assert.equal(
+      vectors.some(
+        ({ a, b, d }) =>
+          (BigInt(a) * BigInt(b) * 2n) % BigInt(d) === 0n &&
+          (BigInt(a) * BigInt(b)) % BigInt(d) !== 0n,
+      ),
+      true,
+    );
+    assert.equal(
+      vectors.some(
+        ({ a, b, d }) => (BigInt(a) * BigInt(b)) % BigInt(d) !== 0n,
+      ),
+      true,
+    );
+  });
+
+  it("matches every committed vector", () => {
+    for (const { a, b, d, mode, expected } of vectors) {
       assert.equal(
-        mulDiv(
-          BigInt(vector.a),
-          BigInt(vector.b),
-          BigInt(vector.d),
-          vector.mode,
-        ).toString(),
-        vector.expected,
+        mulDiv(BigInt(a), BigInt(b), BigInt(d), mode).toString(),
+        expected,
       );
-    });
-  }
+    }
+  });
 });
 
-describe("seeded bug canaries", () => {
-  it("the corpus detects half-up substituted for half-even", () => {
-    const caught = vectors.some(
-      (vector) =>
-        vector.mode === "half_even" &&
-        mulDiv(
-          BigInt(vector.a),
-          BigInt(vector.b),
-          BigInt(vector.d),
-          "half_up",
-        ).toString() !== vector.expected,
+describe("genuine seeded mutant canaries", () => {
+  it("kills a half-even to half-up mode substitution", () => {
+    assert.equal(
+      differs((a, b, d, mode) =>
+        mulDiv(a, b, d, mode === "half_even" ? "half_up" : mode),
+      ),
+      true,
     );
-    assert.equal(caught, true);
   });
 
-  it("the corpus detects a floor/ceil swap", () => {
-    const caught = vectors.some(
-      (vector) =>
-        vector.mode === "floor" &&
+  it("kills a floor/ceil direction swap", () => {
+    assert.equal(
+      differs((a, b, d, mode) =>
         mulDiv(
-          BigInt(vector.a),
-          BigInt(vector.b),
-          BigInt(vector.d),
-          "ceil",
-        ).toString() !== vector.expected,
+          a,
+          b,
+          d,
+          mode === "floor" ? "ceil" : mode === "ceil" ? "floor" : mode,
+        ),
+      ),
+      true,
     );
-    assert.equal(caught, true);
   });
 
-  it("the corpus detects a sign flip", () => {
-    const caught = vectors.some(
-      (vector) =>
-        (
-          -mulDiv(
-            BigInt(vector.a),
-            BigInt(vector.b),
-            BigInt(vector.d),
-            vector.mode,
-          )
-        ).toString() !== vector.expected,
+  it("kills an away-rounding sign sourced from a instead of a times b", () => {
+    assert.equal(
+      differs((a, b, d, mode) => {
+        if (mode !== "away") return mulDiv(a, b, d, mode);
+        const numerator = a * b;
+        const quotient = numerator / d;
+        if (numerator % d === 0n) return quotient;
+        return quotient + (a < 0n ? -1n : 1n);
+      }),
+      true,
     );
-    assert.equal(caught, true);
+  });
+
+  it("kills a residual plug that truncates every inexact result", () => {
+    assert.equal(
+      differs((a, b, d, mode) => {
+        const numerator = a * b;
+        return numerator % d === 0n
+          ? mulDiv(a, b, d, mode)
+          : numerator / d;
+      }),
+      true,
+    );
   });
 });
