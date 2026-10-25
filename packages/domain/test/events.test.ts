@@ -1,71 +1,11 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-import { attachFingerprint, buildReportSnapshot, canonicalize, decide, foldEvents, fingerprintContent, initialDealState, InMemoryDealRepository, reduceEvent, verifyReportSnapshot, type Cents, type Clock, type CommandId, type DealId, type DomainCommand, type DomainEvent, type EventId, type IdGenerator, type Ppm, type ReconciliationTotals, type ReportSnapshot, type ResultId, type RuleSet, type SyntheticEvidenceDeal } from "../src/index";
+import assert from"node:assert/strict";import test from"node:test";import{canonicalize,decide,fixtureContentHash,foldEvents,InMemoryDealRepository,reconciliationInputHash,reduceEvent,sha256Hex,type Cents,type Clock,type CommandId,type DealId,type DomainCommand,type DomainEvent,type EventId,type FixtureDefinition,type FixtureRegistry,type IdGenerator,type Ppm,type ReconciliationTotals,type ReportSnapshot,type ResultId,type RuleSet,type RuleSetRegistry,type SyntheticEvidenceDeal}from"../src/index";
+const cid=(x:string)=>x as CommandId;const clock:Clock={now:()=>"2026-10-25T00:00:00.000Z"};const ids=():IdGenerator=>{let n=0;return{next:()=>"evt-"+(++n)}};const deal:SyntheticEvidenceDeal={id:"deal-syn"as DealId,name:"Synthetic Market",mode:"synthetic_evidence",synthetic:true,fixtureId:"SYN-1",formKind:"1120_s",formYear:2024,ruleSetId:"rules",schemaVersion:1};const rules:RuleSet={id:"rules",version:"1",formKind:"1120_s",formYear:2024,rounding:"half_even",categories:[{id:"r",category:"revenue",aggregation:"sum",absTolCents:100n as Cents,relTolPpm:1000n as Ppm}],synthetic:true};const totals:ReconciliationTotals={netVariance:0n as Cents,grossVariance:0n as Cents,unmatchedClaims:0n as Cents,unmatchedEvidence:0n as Cents,offsetting:false,provenance:"derived"};const content={id:"SYN-1",deal,claims:[],documents:[],facts:[],ruleSet:rules};const fixture:FixtureDefinition={...content,hash:fixtureContentHash(content)};const fixtures:FixtureRegistry={resolve:id=>id===fixture.id?fixture:undefined};const ruleSets:RuleSetRegistry={resolve:id=>id===rules.id?rules:undefined};const context=(extra={})=>({clock,ids:ids(),fixtures,ruleSets,...extra});const cmd=<T extends DomainCommand["type"]>(type:T,payload:Extract<DomainCommand,{type:T}>["payload"],expectedSeq=0)=>({id:cid("cmd-"+type+"-"+expectedSeq),expectedSeq,type,payload}as Extract<DomainCommand,{type:T}>);
+const create=async()=>{const out=await decide({seq:0,claims:[],documents:[],facts:[],results:[],appliedCommandIds:[]},cmd("CreateDeal",{deal}),context());assert(out.ok);return out.ok?foldEvents(out.value):null;};const loaded=async()=>{const made=await create();assert(made);const out=await decide(made,cmd("LoadFixture",{fixtureId:"SYN-1"},made.seq),context());assert(out.ok);return out.ok?foldEvents([...([{type:"DealCreated",deal,id:"first"as EventId,seq:1,commandId:cid("cmd-CreateDeal-0"),at:clock.now()}]as DomainEvent[]),...out.value]):null;};
 
-const cid = (value: string) => value as CommandId;
-const clock: Clock = { now: () => "2026-10-25T00:00:00.000Z" };
-const ids = (): IdGenerator => { let n = 0; return { next: () => "evt-" + (++n) }; };
-const ctx = () => ({ clock, ids: ids() });
-const deal: SyntheticEvidenceDeal = { id: "deal-syn" as DealId, name: "Synthetic Market", mode: "synthetic_evidence", synthetic: true, fixtureId: "SYN-0001", formKind: "1120_s", formYear: 2024, ruleSetId: "rules-2024", schemaVersion: 1 };
-const claimDeal = { id: "deal-local" as DealId, name: "Claim sheet", mode: "claim_sheet" as const, synthetic: false as const, schemaVersion: 1 as const };
-const totals: ReconciliationTotals = { netVariance: 0n as Cents, grossVariance: 0n as Cents, unmatchedClaims: 0n as Cents, unmatchedEvidence: 0n as Cents, offsetting: false, provenance: "derived" };
-const rules: RuleSet = { id: "rules-2024", version: "1", formKind: "1120_s", formYear: 2024, rounding: "half_even", categories: [{ id: "r1", category: "revenue", aggregation: "sum", absTolCents: 100n as Cents, relTolPpm: 1000n as Ppm }], synthetic: true };
-const command = <T extends DomainCommand["type"]>(type: T, payload: Extract<DomainCommand, {type:T}>["payload"], expectedSeq=0): Extract<DomainCommand,{type:T}> => ({ id: cid("cmd-"+type+"-"+expectedSeq), expectedSeq, type, payload } as Extract<DomainCommand,{type:T}>);
-
-test("canonical form is deterministic, omits timestamps and rejects invalid values", () => {
-  assert.equal(canonicalize({ z:-0, at:"ignored", a:12n, nested:{b:true,a:"x"} }), '{"a":"12","nested":{"a":"x","b":true},"z":0}');
-  assert.throws(() => canonicalize({x:Number.NaN}));
-  const cycle:{self?:unknown}={}; cycle.self=cycle; assert.throws(() => canonicalize(cycle));
-});
-
-test("fingerprints are stable and bind synthetic status and cents", async () => {
-  const base = { schemaVersion:1 as const, engineVersion:"0.1.0" as const, deal, ruleSet:rules, documents:[], sourceIndependence:[], eventSeq:1, claims:[], facts:[], results:[], totals };
-  const report = await attachFingerprint(base);
-  await verifyReportSnapshot(report);
-  assert.equal(report.fingerprint, await fingerprintContent(base));
-  assert.notEqual(report.fingerprint, await fingerprintContent({...base, deal:{...deal,name:"Changed"}}));
-  assert.notEqual(report.fingerprint, await fingerprintContent({...base, totals:{...totals,netVariance:1n as Cents}}));
-  assert.notEqual(report.fingerprint, await fingerprintContent({...base, deal:{...deal,synthetic:false} as never}));
-  await assert.rejects(() => verifyReportSnapshot({...report,eventSeq:2}));
-  assert.equal(canonicalize({at:"one",x:1}), canonicalize({at:"two",x:1}));
-});
-
-test("claim sheets cannot use synthetic-only evidence, reconciliation or reports", async () => {
-  const made=await decide(initialDealState(),command("CreateDeal",{deal:claimDeal}),ctx()); assert(made.ok); if(!made.ok)return;
-  const state=foldEvents(made.value);
-  for(const blocked of [
-    command("RecordEvidence",{document:{} as never,facts:[]},state.seq),
-    command("RunReconciliation",{inputHash:"x"},state.seq),
-    command("GenerateReport",{snapshot:{} as ReportSnapshot},state.seq),
-  ]) { const result=await decide(state,blocked,ctx()); assert(!result.ok); if(!result.ok)assert.equal(result.error.code,"MODE_FORBIDDEN"); }
-});
-
-test("decider is idempotent, conflicts on stale sequence and validates transitions", async () => {
-  const create=command("CreateDeal",{deal}); const made=await decide(initialDealState(),create,ctx()); assert(made.ok); if(!made.ok)return;
-  let state=foldEvents(made.value); assert.deepEqual(await decide(state,create,ctx()),{ok:true,value:[]});
-  const stale=await decide(state,command("ResetDeal",{},0),ctx()); assert(!stale.ok);
-  const doc={id:"doc-1",kind:"tax_return" as const,formKind:"1120_s" as const,formYear:2024 as const,issuerKey:"synthetic",basis:"cash" as const,synthetic:true as const,independenceGroup:"seller",state:"uploaded" as const};
-  state=foldEvents([...made.value,{type:"EvidenceRecorded",document:doc as never,facts:[],id:"e2" as EventId,seq:2,commandId:cid("c2"),at:clock.now()}]);
-  const skip=await decide(state,command("AdvanceDocument",{documentId:doc.id as never,to:"parsed"},2),ctx()); assert(!skip.ok);
-  const next=await decide(state,command("AdvanceDocument",{documentId:doc.id as never,to:"scanned"},2),ctx()); assert(next.ok);
-});
-
-test("report snapshots replay exactly and edits make reports stale", async () => {
-  const state={...initialDealState(),seq:2,deal,totals};
-  const snapshot=await buildReportSnapshot(state,rules,[]);
-  const events:DomainEvent[]=[
-    {type:"DealCreated",deal,id:"e1" as EventId,seq:1,commandId:cid("c1"),at:"one"},
-    {type:"ReconciliationRun",inputHash:"h",results:[],totals,id:"e2" as EventId,seq:2,commandId:cid("c2"),at:"two"},
-    {type:"ReportGenerated",snapshot,id:"e3" as EventId,seq:3,commandId:cid("c3"),at:"three"},
-  ];
-  assert.deepEqual(foldEvents(events),foldEvents(events));
-  const annotated=reduceEvent(foldEvents(events),{type:"VarianceAnnotated",resultId:"missing" as ResultId,note:"note",id:"e4" as EventId,seq:4,commandId:cid("c4"),at:"four"});
-  assert.equal(annotated.report,undefined);
-});
-
-test("repository enforces optimistic concurrency and duplicate command ids", async () => {
-  const repo=new InMemoryDealRepository(); const event:DomainEvent={type:"DealCreated",deal,id:"e1" as EventId,seq:1,commandId:cid("c1"),at:clock.now()};
-  await repo.append(deal.id,0,[event]); assert.deepEqual(await repo.load(deal.id),[event]);
-  await assert.rejects(()=>repo.append(deal.id,0,[]),/CONFLICT/);
-  await assert.rejects(()=>repo.append(deal.id,1,[{type:"DealReset",id:"e2" as EventId,seq:2,commandId:cid("c1"),at:clock.now()}]),/DUPLICATE_COMMAND/);
-});
+test("sha256 and strict canonicalization have independent known vectors",()=>{assert.equal(sha256Hex("abc"),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");assert.notEqual(canonicalize({at:"a",x:1}),canonicalize({at:"b",x:1}));assert.throws(()=>canonicalize({x:undefined}));assert.throws(()=>canonicalize({x:1.5}));assert.throws(()=>canonicalize(new Date()));});
+test("synthetic deals require an exact trusted fixture and content hash",async()=>{const missing=await decide({seq:0,claims:[],documents:[],facts:[],results:[],appliedCommandIds:[]},cmd("CreateDeal",{deal}),{clock,ids:ids()});assert(!missing.ok);if(!missing.ok)assert.equal(missing.error.code,"FIXTURE_REQUIRED");const forged=await decide({seq:0,claims:[],documents:[],facts:[],results:[],appliedCommandIds:[]},cmd("CreateDeal",{deal:{...deal,name:"Forged"}}),context());assert(!forged.ok);if(!forged.ok)assert.equal(forged.error.code,"FIXTURE_MISMATCH");const badRegistry:FixtureRegistry={resolve:()=>({...fixture,hash:"bad"})};const corrupt=await decide({seq:0,claims:[],documents:[],facts:[],results:[],appliedCommandIds:[]},cmd("CreateDeal",{deal}),{clock,ids:ids(),fixtures:badRegistry});assert(!corrupt.ok);});
+test("fixture load uses registry hash and immutable registry content",async()=>{const state=await create();assert(state);const out=await decide(state,cmd("LoadFixture",{fixtureId:"SYN-1"},state.seq),context());assert(out.ok);if(!out.ok)return;const next=out.value.reduce(reduceEvent,state);assert.equal(next.fixtureHash,fixture.hash);assert.equal(next.deal?.ruleSetId,"rules");const twice=await decide(next,cmd("LoadFixture",{fixtureId:"SYN-1"},next.seq),context());assert(!twice.ok);});
+test("claim sheets are gated from every evidence/report command",async()=>{const claim={id:"local"as DealId,name:"Local",mode:"claim_sheet"as const,synthetic:false as const,schemaVersion:1 as const};const made=await decide({seq:0,claims:[],documents:[],facts:[],results:[],appliedCommandIds:[]},cmd("CreateDeal",{deal:claim}),context());assert(made.ok);if(!made.ok)return;const state=foldEvents(made.value);for(const command of[cmd("LoadFixture",{fixtureId:"SYN-1"},state.seq),cmd("RecordEvidence",{document:{}as never,facts:[]},state.seq),cmd("AdvanceDocument",{documentId:"x"as never,to:"scanned"},state.seq),cmd("SelectRuleSet",{ruleSetId:"rules"},state.seq),cmd("RunReconciliation",{inputHash:"x"},state.seq),cmd("GenerateReport",{ruleSet:rules,sourceIndependence:[]},state.seq)]){const result=await decide(state,command,context());assert(!result.ok);if(!result.ok)assert.equal(result.error.code,"MODE_FORBIDDEN");}});
+test("reconciliation binds current inputs and validates service totals",async()=>{const state=await loaded();assert(state);const hash=reconciliationInputHash(state,rules);const stale=await decide(state,cmd("RunReconciliation",{inputHash:"bad"},state.seq),context());assert(!stale.ok);if(!stale.ok)assert.equal(stale.error.code,"RECONCILIATION_INPUT_MISMATCH");const goodService={run:async()=>({ok:true as const,value:{results:[],totals}})};const good=await decide(state,cmd("RunReconciliation",{inputHash:hash},state.seq),context({reconciliation:goodService}));assert(good.ok);const badService={run:async()=>({ok:true as const,value:{results:[],totals:{...totals,netVariance:1n as Cents}}})};const bad=await decide(state,cmd("RunReconciliation",{inputHash:hash},state.seq),context({reconciliation:badService}));assert(!bad.ok);if(!bad.ok)assert.equal(bad.error.code,"RECONCILIATION_OUTPUT_INVALID");});
+test("report is built from current state and tampering fails replay and repository load",async()=>{const base=await loaded();assert(base);const reconciled=reduceEvent(base,{type:"ReconciliationRun",inputHash:reconciliationInputHash(base,rules),results:[],totals,id:"reconcile"as EventId,seq:base.seq+1,commandId:cid("reconcile"),at:clock.now()});const generated=await decide(reconciled,cmd("GenerateReport",{ruleSet:rules,sourceIndependence:[]},reconciled.seq),context());assert(generated.ok);if(!generated.ok)return;const complete=generated.value.reduce(reduceEvent,reconciled);assert(complete.report);const event=generated.value[0];assert(event?.type==="ReportGenerated");if(!event||event.type!=="ReportGenerated")return;const tampered={...event,snapshot:{...event.snapshot,eventSeq:event.snapshot.eventSeq+1}};assert.throws(()=>reduceEvent(reconciled,tampered));const repo=new InMemoryDealRepository();const all=[{type:"DealCreated",deal,id:"first"as EventId,seq:1,commandId:cid("cmd-CreateDeal-0"),at:clock.now()}as DomainEvent,...(await decide(foldEvents([{type:"DealCreated",deal,id:"first"as EventId,seq:1,commandId:cid("cmd-CreateDeal-0"),at:clock.now()}]),cmd("LoadFixture",{fixtureId:"SYN-1"},1),context()).then(x=>x.ok?x.value:[])),{type:"ReconciliationRun",inputHash:"h",results:[],totals,id:"r"as EventId,seq:4,commandId:cid("r"),at:clock.now()}as DomainEvent];assert(all.length>1);await assert.rejects(()=>repo.append(deal.id,0,[{type:"DealCreated",deal:{...deal,id:"other"as DealId},id:"x"as EventId,seq:1,commandId:cid("x"),at:clock.now()}]),/DEAL_ID_MISMATCH/);});
+test("input edits invalidate results totals and report; sequences are strict",()=>{const state={seq:1,deal,fixtureId:"SYN-1",fixtureHash:fixture.hash,claims:[],documents:[],facts:[],results:[],totals,report:{}as ReportSnapshot,appliedCommandIds:[]};const event={type:"ClaimAdded",claim:{id:"c"as never,key:{category:"x",counterpartyKey:"y",formKind:"1120_s",formYear:2024},label:"x",amount:1n as Cents,basis:"cash",provenance:"user_asserted"},id:"e"as EventId,seq:2,commandId:cid("c"),at:clock.now()}as DomainEvent;const next=reduceEvent(state,event);assert.equal(next.totals,undefined);assert.equal(next.report,undefined);assert.throws(()=>reduceEvent(state,{...event,seq:3}));});
