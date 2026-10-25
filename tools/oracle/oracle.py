@@ -54,6 +54,9 @@ def generate() -> list[dict[str, str]]:
                             "expected": str(round_fraction(value, mode)),
                         }
                     )
+    for case in grid["extras"]:
+        value = Fraction(int(case["a"]) * int(case["b"]), int(case["d"]))
+        vectors.append({**case, "expected": str(round_fraction(value, case["mode"]))})
     return vectors
 
 if __name__ == "__main__":
@@ -64,9 +67,9 @@ if __name__ == "__main__":
         if current != encoded:
             print("oracle vectors are stale", file=sys.stderr)
             sys.exit(1)
-        if len(generated) != 1890:
-            print(f"oracle grid unexpectedly has {len(generated)} vectors", file=sys.stderr)
+        if len(generated) != 1894:
+            print(f"numeric oracle unexpectedly has {len(generated)} vectors", file=sys.stderr)
             sys.exit(1)
-        print("numeric oracle: 1890 exhaustive grid vectors match")
+        print("numeric oracle: 1894 exhaustive and boundary vectors match")
     else:
         print(encoded, end="")
