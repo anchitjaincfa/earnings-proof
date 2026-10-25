@@ -1,8 +1,5 @@
 ---
 status: implemented
-evidence:
-  - packages/domain/test/reconciliation.test.ts
-  - packages/fixtures/test/reconciliation.test.ts
 ---
 
 # Deterministic reconciliation
