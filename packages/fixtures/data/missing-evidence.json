@@ -3,22 +3,76 @@
   "id": "missing-evidence",
   "fixtureCode": "SYN-0005",
   "synthetic": true,
-  "title": "Ember Coffee Roasters",
+  "title": "Ember Coffee Roasters (Synthetic)",
   "subtitle": "Seller adjustments include an unsupported marketing add-back.",
   "formKind": "schedule_c",
   "formYear": 2024,
   "accountingBasis": "cash",
-  "ruleSet": {"id":"syn-schc-2024","version":"1.0.0","absTolCents":"5000","relTolPpm":"1000","rounding":"half_up"},
+  "ruleSet": {
+    "id": "syn-schc-2024",
+    "version": "1.0.0",
+    "absTolCents": "5000",
+    "relTolPpm": "1000",
+    "rounding": "half_up"
+  },
   "claims": [
-    {"id":"SYN-C-5001","category":"revenue","counterpartyKey":"all","label":"Gross receipts","amountCents":"68400000","basis":"cash"},
-    {"id":"SYN-C-5002","category":"marketing","counterpartyKey":"refresh","label":"One-time marketing refresh","amountCents":"2000000","basis":"cash"},
-    {"id":"SYN-C-5003","category":"vehicle","counterpartyKey":"owner-car","label":"Owner vehicle lease","amountCents":"1200000","basis":"cash"}
+    {
+      "id": "SYN-C-5001",
+      "category": "revenue",
+      "counterpartyKey": "all",
+      "label": "Gross receipts",
+      "amountCents": "68400000",
+      "basis": "cash"
+    },
+    {
+      "id": "SYN-C-5002",
+      "category": "marketing",
+      "counterpartyKey": "refresh",
+      "label": "One-time marketing refresh",
+      "amountCents": "2000000",
+      "basis": "cash"
+    },
+    {
+      "id": "SYN-C-5003",
+      "category": "vehicle",
+      "counterpartyKey": "owner-car",
+      "label": "Owner vehicle lease",
+      "amountCents": "1200000",
+      "basis": "cash"
+    }
   ],
   "documents": [
-    {"id":"SYN-D-5001","kind":"tax_return","issuerKey":"synthetic-tax-agency","independenceGroup":"government-copy","basis":"cash","facts":[
-      {"id":"SYN-F-5001","category":"revenue","counterpartyKey":"all","label":"Gross receipts","amountCents":"68400000","locator":"Schedule C · synthetic line 1"},
-      {"id":"SYN-F-5002","category":"vehicle","counterpartyKey":"owner-car","label":"Vehicle expense","amountCents":"1200000","locator":"Schedule C · synthetic line 9"}
-    ]}
+    {
+      "id": "SYN-D-5001",
+      "kind": "tax_return",
+      "issuerKey": "synthetic-tax-agency",
+      "independenceGroup": "government-copy",
+      "basis": "cash",
+      "facts": [
+        {
+          "id": "SYN-F-5001",
+          "category": "revenue",
+          "counterpartyKey": "all",
+          "label": "Gross receipts",
+          "amountCents": "68400000",
+          "locator": "Schedule C · synthetic line 1"
+        },
+        {
+          "id": "SYN-F-5002",
+          "category": "vehicle",
+          "counterpartyKey": "owner-car",
+          "label": "Vehicle expense",
+          "amountCents": "1200000",
+          "locator": "Schedule C · synthetic line 9"
+        }
+      ]
+    }
   ],
-  "expected":{"outcome":"missing","matchedCount":2,"issueCount":1,"netVarianceCents":"0","grossVarianceCents":"0"}
+  "expected": {
+    "outcome": "missing",
+    "matchedCount": 2,
+    "issueCount": 1,
+    "netVarianceCents": "0",
+    "grossVarianceCents": "0"
+  }
 }
