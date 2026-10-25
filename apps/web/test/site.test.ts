@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import{readFileSync}from"node:fs";import{SITE,NAV,DEMO_STEPS}from"../src/content/site";
+test("public copy makes the synthetic boundary explicit",()=>{assert.match(SITE.eyebrow,/SYNTHETIC/);assert.match(SITE.disclosure,/does not accept files/);assert.doesNotMatch(Object.values(SITE).join(" "),/certified|lender-ready/i)});
+test("navigation and workflow are complete",()=>{assert.equal(NAV.length,4);assert.equal(DEMO_STEPS.length,5);assert.equal(new Set(NAV.map(x=>x.href)).size,NAV.length)});
+test("waitlist has no network submission",()=>{const code=readFileSync(new URL("../src/app/waitlist/waitlist-form.tsx",import.meta.url),"utf8");assert.doesNotMatch(code,/fetch\s*\(|XMLHttpRequest|sendBeacon|<form[^>]+action=/);assert.match(code,/mailto:/);assert.match(code,/clipboard/)});
+test("all app pages inherit the synthetic banner",()=>{const layout=readFileSync(new URL("../src/app/app/layout.tsx",import.meta.url),"utf8");const shell=readFileSync(new URL("../src/components/app-shell.tsx",import.meta.url),"utf8");assert.match(layout,/AppShell/);assert.match(shell,/SYNTHETIC DATA/)});

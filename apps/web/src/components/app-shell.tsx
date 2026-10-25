@@ -1,0 +1,4 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+const APP_NAV=[{href:"/app/",label:"Deals"},{href:"/app/fixtures/",label:"Scenarios"},{href:"/app/new/",label:"New claim sheet"}] as const;
+export function AppShell({children}:{children:ReactNode}){return <div className="app-frame"><div className="synthetic-ribbon" role="status"><span aria-hidden="true">◆</span> SYNTHETIC DATA — NOT REAL RECORDS <span aria-hidden="true">◆</span></div><header className="app-header"><Link className="wordmark" href="/"><span className="wordmark__mark" aria-hidden="true">EP</span><span>Earnings Proof</span></Link><nav aria-label="Demo navigation">{APP_NAV.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</nav><span className="demo-chip">Public demo</span></header><main className="app-main">{children}</main></div>}

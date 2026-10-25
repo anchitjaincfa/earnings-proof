@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { SITE } from "../content/site";
+export function SiteFooter(){return <footer className="site-footer"><div className="site-footer__grid"><div><div className="wordmark wordmark--footer"><span className="wordmark__mark" aria-hidden="true">EP</span><span>{SITE.name}</span></div><p>Decision support for the questions that come before deeper diligence.</p></div><nav aria-label="Footer navigation"><Link href="/privacy/">Privacy</Link><Link href="/limitations/">Limitations</Link><Link href="/waitlist/">Private pilot</Link></nav><div className="footer-note">PUBLIC DEMO · SYNTHETIC DATA ONLY<br/>No accounts. No uploads. No real records.</div></div></footer>}
