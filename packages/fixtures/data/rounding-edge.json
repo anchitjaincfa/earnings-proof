@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "rounding-edge",
+  "fixtureCode": "SYN-0002",
+  "synthetic": true,
+  "title": "Juniper Home Services (Synthetic)",
+  "subtitle": "Whole-dollar source rounding lands exactly on the tolerance boundary.",
+  "formKind": "schedule_c",
+  "formYear": 2023,
+  "accountingBasis": "cash",
+  "ruleSet": {
+    "id": "syn-schc-2023",
+    "version": "1.0.0",
+    "absTolCents": "5000",
+    "relTolPpm": "500",
+    "rounding": "ceil"
+  },
+  "claims": [
+    {
+      "id": "SYN-C-2001",
+      "category": "revenue",
+      "counterpartyKey": "all",
+      "label": "Gross receipts",
+      "amountCents": "48600000",
+      "basis": "cash"
+    },
+    {
+      "id": "SYN-C-2002",
+      "category": "supplies",
+      "counterpartyKey": "all",
+      "label": "Supplies",
+      "amountCents": "7350050",
+      "basis": "cash"
+    },
+    {
+      "id": "SYN-C-2003",
+      "category": "insurance",
+      "counterpartyKey": "carrier",
+      "label": "Insurance",
+      "amountCents": "2405000",
+      "basis": "cash"
+    }
+  ],
+  "documents": [
+    {
+      "id": "SYN-D-2001",
+      "kind": "tax_return",
+      "issuerKey": "synthetic-tax-agency",
+      "independenceGroup": "government-copy",
+      "basis": "cash",
+      "facts": [
+        {
+          "id": "SYN-F-2001",
+          "category": "revenue",
+          "counterpartyKey": "all",
+          "label": "Gross receipts",
+          "amountCents": "48600000",
+          "locator": "Schedule C · synthetic line 1"
+        },
+        {
+          "id": "SYN-F-2002",
+          "category": "supplies",
+          "counterpartyKey": "all",
+          "label": "Supplies",
+          "amountCents": "7350000",
+          "locator": "Schedule C · synthetic line 22"
+        },
+        {
+          "id": "SYN-F-2003",
+          "category": "insurance",
+          "counterpartyKey": "carrier",
+          "label": "Insurance",
+          "amountCents": "2400000",
+          "locator": "Schedule C · synthetic line 15"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "rounding",
+    "matchedCount": 3,
+    "issueCount": 0,
+    "netVarianceCents": "5050",
+    "grossVarianceCents": "5050"
+  }
+}

@@ -7,3 +7,4 @@ export * from "./events/repository";
 export * from "./report/snapshot";
 
 export * from "./events/integrity";
+export * from "./money";
