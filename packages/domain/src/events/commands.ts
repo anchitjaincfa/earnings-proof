@@ -52,7 +52,7 @@ export const decide=async(state:DealState,command:DomainCommand,context:CommandC
       events.push({type:"RuleSetSelected",formKind:found.value.ruleSet.formKind,formYear:found.value.ruleSet.formYear,ruleSetId:found.value.ruleSet.id,...meta()});
       return{ok:true,value:events};}
     case"RecordEvidence":{
-      const allowed=gate(state);if(!allowed.ok)return allowed;if(!state.deal)return fail("INVALID_STATE","Deal missing");
+      const allowed=gate(state);if(!allowed.ok)return allowed;if(!state.deal||state.deal.mode!=="synthetic_evidence")return fail("INVALID_STATE","Deal missing");
       const found=definition(context,state.deal.fixtureId);if(!found.ok)return found;
       const trustedDoc=found.value.documents.find(d=>d.id===command.payload.document.id);
       const trustedFacts=found.value.facts.filter(f=>f.documentId===command.payload.document.id);
