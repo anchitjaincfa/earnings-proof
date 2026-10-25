@@ -14,7 +14,7 @@ const levels = [
   ],
   [
     "Cross-confirmed",
-    "Exact agreement across independent groups in synthetic fixture data.",
+    "An input label for synthetic facts supported by distinct independence groups. Matching duplicate values are treated as corroborating rather than additive, but result provenance still reflects the weakest input—including the user-asserted claim.",
   ],
 ] as const;
 
@@ -27,7 +27,7 @@ export default function Page() {
         <PageHeader
           kicker="METHODOLOGY · EP-PROV"
           title="Agreement and independence are different questions."
-          lede="The current build records provenance vocabulary. Weakest-input propagation is explicitly planned until the reconciliation engine ships."
+          lede="The reconciliation engine applies weakest-input provenance to every result and total. Provenance describes support in synthetic fixture data; it does not authenticate a document."
         />
         <section className="provenance-ladder">
           {levels.map(([name, body], index) => (

@@ -7,7 +7,7 @@ import type {
   RoundingMode,
   RuleSet,
 } from "../contracts";
-import { ruleById } from "../methodology/catalog";
+import { ruleById, supportsFormYear } from "../methodology/catalog";
 import { cents, ppm } from "../money";
 
 const implementedId = (
@@ -31,15 +31,7 @@ export const TOLERANCE_RULE_ID = implementedId("EP-TOL-01");
 export const BRIDGE_RULE_ID = implementedId("EP-BRIDGE-01");
 export const PROVENANCE_RULE_ID = implementedId("EP-PROV-01");
 
-const supported: Readonly<Record<FormKind, readonly FormYear[]>> = {
-  schedule_c: [2023, 2024],
-  "1120_s": [2024, 2025],
-};
-
-export const isSupportedFormYear = (
-  kind: FormKind,
-  year: FormYear,
-): boolean => supported[kind].includes(year);
+export const isSupportedFormYear = supportsFormYear;
 
 export interface RuleOptions {
   readonly id: string;

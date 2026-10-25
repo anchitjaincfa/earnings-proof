@@ -1,4 +1,5 @@
 import {
+  formsForYear,
   rulesForYear,
   type FormYear,
   type MethodologyRule,
@@ -59,6 +60,7 @@ export default async function Page({
   const year = parseYear(formYear);
   if (year === undefined) notFound();
   const rules = rulesForYear(year);
+  const forms = formsForYear(year);
   const scenarios = FIXTURE_IDS.map(getFixture).filter(
     (fixture) => fixture.formYear === year,
   );
@@ -75,19 +77,21 @@ export default async function Page({
         <div className="method-grid">
           <section>
             <h2>Rules applicable to this synthetic profile</h2>
+            <p>Supported forms: {forms.map((form) => form.replace("_", " ")).join(", ")}.</p>
             {rules.map((rule) => (
               <RuleRow rule={rule} key={rule.id} />
             ))}
           </section>
           <aside className="method-links">
-            <h2>Built-in scenarios</h2>
+            <h2>Fixture-authored expectations</h2>
+            <p>These labels describe committed fixture expectations, not a live engine run on this page.</p>
             {scenarios.length === 0 ? (
               <p>No synthetic scenario uses this year.</p>
             ) : (
               scenarios.map((fixture) => (
                 <div key={fixture.id}>
                   <strong>{fixture.title}</strong>
-                  <span>{fixture.expected.outcome}</span>
+                  <span>Expected: {fixture.expected.outcome}</span>
                   <span>{fixture.formKind.replace("_", " ")}</span>
                 </div>
               ))

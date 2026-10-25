@@ -284,7 +284,7 @@ test("no evidence and unclaimed evidence retain raw bridge amounts", () => {
   assert.equal(extra.totals.unmatchedEvidence, 750n);
 });
 
-test("raw no-plug identity detects mutation of every accounting bucket", () => {
+test("totals recomputation rejects mutation of every accounting bucket", () => {
   const scenarios = [
     expectOutput(
       state(

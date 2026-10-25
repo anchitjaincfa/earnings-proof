@@ -14,7 +14,7 @@ export default function Page() {
         <PageHeader
           kicker="OPEN METHOD"
           title="The rulebook sits beside the result."
-          lede="This catalog is imported from the same domain package used by the app. Implemented and planned rules are labeled separately; every table and scenario is synthetic demonstration material."
+          lede="This catalog is imported from the same domain package used by the app. Each rule carries its implementation status; every table and scenario is synthetic demonstration material."
         />
         <div className="method-grid">
           <section>
@@ -47,7 +47,7 @@ export default function Page() {
             </Link>
             <Link href="/methodology/provenance/">
               <strong>Provenance</strong>
-              <span>Current model and planned propagation →</span>
+              <span>Implemented weakest-input propagation →</span>
             </Link>
             {[2023, 2024, 2025].map((year) => (
               <Link href={`/methodology/rules/${year}/`} key={year}>
