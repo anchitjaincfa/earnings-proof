@@ -1,2 +1,68 @@
-import Link from "next/link";import {PageHeader} from "../../components/page-header";import {SiteFooter} from "../../components/site-footer";import {SiteHeader} from "../../components/site-header";
-export const metadata={title:"Methodology"};const rules=[['EP-MATCH-01','Match only on explicit category, counterparty key, form, and period.'],['EP-VAR-01','Variance equals the claim minus the evidence, preserving the sign.'],['EP-TOL-01','A difference is within tolerance only at or below the visible threshold.'],['EP-BRIDGE-01','Unmatched claims and unmatched evidence remain separate; no residual is forced to zero.'],['EP-PROV-01','A derived figure inherits the weakest provenance among its inputs.']];export default function Page(){return <><SiteHeader/><main className="site-main"><PageHeader kicker="OPEN METHOD" title="The rulebook sits beside the result." lede="Each precomputed status is designed around a named rule, explicit integer arithmetic, and a visible tolerance. The public rules are synthetic demonstrations, not tax or accounting guidance."/><div className="method-grid"><section><h2>Core rules</h2>{rules.map(([id,text])=><article className="rule" key={id}><code>{id}</code><p>{text}</p><span className="status status--implemented">Prototype rule</span></article>)}</section><aside className="method-links"><h2>Read the details</h2><Link href="/methodology/rounding/"><strong>Rounding and money</strong><span>Why cents, rates, and ties are explicit →</span></Link><Link href="/methodology/provenance/"><strong>Provenance</strong><span>How source strength propagates →</span></Link><Link href="/limitations/"><strong>Limitations</strong><span>What this build cannot conclude →</span></Link></aside></div></main><SiteFooter/></>}
+import { METHODOLOGY_RULES } from "@earnings-proof/domain";
+import Link from "next/link";
+import { PageHeader } from "../../components/page-header";
+import { SiteFooter } from "../../components/site-footer";
+import { SiteHeader } from "../../components/site-header";
+
+export const metadata = { title: "Methodology" };
+
+export default function Page() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="site-main">
+        <PageHeader
+          kicker="OPEN METHOD"
+          title="The rulebook sits beside the result."
+          lede="This catalog is imported from the same domain package used by the app. Implemented and planned rules are labeled separately; every table and scenario is synthetic demonstration material."
+        />
+        <div className="method-grid">
+          <section>
+            <h2>Canonical rule catalog</h2>
+            {METHODOLOGY_RULES.map((rule) => (
+              <article className="rule" key={rule.id}>
+                <code>{rule.id}</code>
+                <div>
+                  <strong>{rule.title}</strong>
+                  <p>{rule.summary}</p>
+                  <small>{rule.formula}</small>
+                </div>
+                <span
+                  className={
+                    rule.status === "implemented"
+                      ? "status status--implemented"
+                      : "status status--review"
+                  }
+                >
+                  {rule.status}
+                </span>
+              </article>
+            ))}
+          </section>
+          <aside className="method-links">
+            <h2>Read the details</h2>
+            <Link href="/methodology/rounding/">
+              <strong>Rounding and money</strong>
+              <span>Exact numeric behavior →</span>
+            </Link>
+            <Link href="/methodology/provenance/">
+              <strong>Provenance</strong>
+              <span>Current model and planned propagation →</span>
+            </Link>
+            {[2023, 2024, 2025].map((year) => (
+              <Link href={`/methodology/rules/${year}/`} key={year}>
+                <strong>{year} synthetic profile</strong>
+                <span>Rules and fixture coverage →</span>
+              </Link>
+            ))}
+            <Link href="/limitations/">
+              <strong>Limitations</strong>
+              <span>What this build cannot conclude →</span>
+            </Link>
+          </aside>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
