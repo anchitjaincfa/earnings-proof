@@ -107,7 +107,7 @@ export const reconciliationEvidenceAmount = (
     if (!fact) throw new Error("UNKNOWN_RESULT_FACT");
     return fact;
   });
-  if (!("claimId" in result) || !result.claimId) return sumFacts(selected);
+  if (!("claimId" in result) || !result.claimId || !["exact", "within_tolerance", "claim_over", "claim_under"].includes(result.status)) return sumFacts(selected);
   const claim = state.claims.find((candidate) => candidate.id === result.claimId);
   const rule = ruleSet.categories.find(
     (candidate) => candidate.category === claim?.key.category,
