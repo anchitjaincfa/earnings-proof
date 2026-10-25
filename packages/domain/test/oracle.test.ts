@@ -31,7 +31,7 @@ function differs(
 
 describe("independent Python oracle grid", () => {
   it("is exhaustive across signs, zero, divisors, ties, and all modes", () => {
-    assert.equal(vectors.length, 1_890);
+    assert.equal(vectors.length, 1_894);
     assert.equal(vectors.some(({ b }) => BigInt(b) < 0n), true);
     assert.equal(vectors.some(({ b }) => BigInt(b) === 0n), true);
     assert.deepEqual(
