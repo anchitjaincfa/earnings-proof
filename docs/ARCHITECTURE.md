@@ -2,6 +2,35 @@
 status: implemented
 ---
 
-# ARCHITECTURE
+# Architecture
 
-The workspace has exactly three packages. Domain logic is pure TypeScript; the web app is a static export; fixtures are synthetic.
+## Implemented topology
+
+The repository contains exactly three workspace packages:
+
+1. packages/domain: pure TypeScript contracts, exact numeric operations, event
+   reduction, fingerprints, report snapshots, and the methodology catalog.
+2. packages/fixtures: six synthetic scenario records and runtime validation.
+3. apps/web: a Next.js static export with no ingestion route.
+
+Domain state is reconstructed from append-only events. Commands carry an
+expected sequence and command identifier. Snapshot fingerprints use SHA-256
+over the pinned canonical profile; timestamps are excluded from hashed domain
+content.
+
+CI enforces workspace count, source boundaries, CSP policy, expected routes,
+fixture and numeric tests, independent Python oracles, and static output
+guards.
+
+## Planned triggers
+
+- The first approved confidential document triggers a separate pilot origin,
+  authentication, tenant storage, and a database-backed event repository.
+- Measured background-processing latency—not speculation—triggers a queue.
+- A real report signature, if ever required, uses a server-held key and a
+  separately reviewed verification design.
+
+## Non-goal
+
+The public static app is not a disguised production ingestion system. Pilot
+code must not be imported into this app.
