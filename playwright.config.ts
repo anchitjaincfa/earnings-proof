@@ -5,6 +5,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
+  failOnFlakyTests: Boolean(process.env.CI),
+  timeout: 30_000,
+  expect: { timeout: 7_000 },
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI
     ? [["line"], ["html", { open: "never" }]]
@@ -18,7 +21,7 @@ export default defineConfig({
   },
   webServer: {
     command:
-      "python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/out",
+      "node tools/serve-static.mjs apps/web/out 4173",
     url: "http://127.0.0.1:4173/",
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

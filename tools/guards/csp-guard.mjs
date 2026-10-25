@@ -15,11 +15,13 @@ if (
   console.error("HEADERS_SCOPE: security headers must cover every route exactly once");
   process.exit(1);
 }
-const headers = new Map(
-  (config.headers[0].headers ?? []).map(
-    (header) => [header.key, header.value],
-  ),
-);
+const headerList = config.headers[0].headers ?? [];
+const headerNames = headerList.map((header) => header.key.toLowerCase());
+if (new Set(headerNames).size !== headerNames.length) {
+  console.error("HEADER_DUPLICATE: security headers must be unique");
+  process.exit(1);
+}
+const headers = new Map(headerList.map((header) => [header.key, header.value]));
 const required = new Map([
   ["X-Content-Type-Options", "nosniff"],
   ["Referrer-Policy", "no-referrer"],

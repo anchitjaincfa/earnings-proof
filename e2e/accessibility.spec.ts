@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test-fixtures";
 
 const auditRoutes = [
   "/",
@@ -19,6 +19,7 @@ for (const route of auditRoutes) {
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
+    expect(results.passes.length).toBeGreaterThan(0);
     const severe = results.violations.filter(
       (violation) =>
         violation.impact === "serious" || violation.impact === "critical",
@@ -79,4 +80,17 @@ test("print keeps synthetic and non-attestation disclosures", async ({ page }) =
   await expect(
     page.getByText(/Not an audit, review, attestation, valuation, tax opinion/i),
   ).toBeVisible();
+});
+
+
+test("axe canary detects a serious missing image alternative", async ({ page }) => {
+  await page.setContent('<main><h1>Canary</h1><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="></main>');
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a"]).analyze();
+  expect(
+    results.violations.some(
+      (violation) =>
+        violation.id === "image-alt" &&
+        (violation.impact === "critical" || violation.impact === "serious"),
+    ),
+  ).toBe(true);
 });

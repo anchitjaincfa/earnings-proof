@@ -23,6 +23,8 @@ bad(["tools/guards/workspace-guard.mjs", "tools/guards/fixtures/workspace-bad"],
 good(["tools/guards/workspace-guard.mjs", "tools/guards/fixtures/workspace-good"], "workspace-guard");
 bad(["tools/guards/csp-guard.mjs", "tools/guards/fixtures/bad-vercel.json"], "CSP_WEAK_DIRECTIVE");
 bad(["tools/guards/csp-guard.mjs", "tools/guards/fixtures/bad-headers.json"], "HEADERS_SCOPE");
+bad(["tools/guards/csp-guard.mjs", "tools/guards/fixtures/bad-header-value.json"], "HEADER_MISMATCH");
+bad(["tools/guards/csp-guard.mjs", "tools/guards/fixtures/bad-header-duplicate.json"], "HEADER_DUPLICATE");
 good(["tools/guards/csp-guard.mjs", "vercel.json"], "csp-guard");
 const docsBase = ["tools/guards/docs-lint.mjs", "--docs-root", "tools/guards/fixtures/docs-good", "--catalog", "tools/guards/fixtures/docs-good/catalog.json"];
 good([...docsBase, "--methodology", "tools/guards/fixtures/docs-good/METHODOLOGY.md"], "docs-lint:");
