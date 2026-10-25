@@ -204,3 +204,4 @@ export { FIXTURE_IDS };
 
 
 export const { domainFixtures, fixtureRegistry, ruleSetRegistry } = adaptFixtures(fixtures);
+export * from "./workflow";
