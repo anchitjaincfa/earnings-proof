@@ -20,7 +20,8 @@ confidential record is processed.
 | A fingerprint implies signing        | Copy states it is only a content identifier                     |
 | A guard passes without checking work | Known-good and seeded-bad controls plus nonzero scan assertions |
 | A future route weakens the boundary  | Exact static-route allowlist and post-build scan                |
-| A tab-local event log is swapped or edited | Fixture-bound replay verification rejects and regenerates it |
+
+Tab-local event logs are fixture-bound. Replay verification rejects and regenerates logs that are swapped, truncated, or edited.
 
 ## Planned pilot threats
 
