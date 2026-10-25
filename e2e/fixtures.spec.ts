@@ -53,11 +53,11 @@ test("unsupported form-year is refused without results or report", async ({
 }) => {
   await page.goto("/app/deal/reconcile/?id=wrong-form-year");
   await expectEngineState(page, "Locked");
-  await expect(page.getByText("UNSUPPORTED_FORM_YEAR", { exact: false })).toBeVisible();
+  await expect(page.locator(".locked-panel").getByText("UNSUPPORTED_FORM_YEAR", { exact: false })).toBeVisible();
   await expect(page.locator(".metric-grid")).toHaveCount(0);
 
   await page.goto("/app/deal/report/?id=wrong-form-year");
-  await expect(page.getByText("UNSUPPORTED_FORM_YEAR", { exact: false })).toBeVisible();
+  await expect(page.locator(".locked-panel").getByText("UNSUPPORTED_FORM_YEAR", { exact: false })).toBeVisible();
   await expect(page.locator(".report")).toHaveCount(0);
 
   await page.goto("/app/deal/history/?id=wrong-form-year");
