@@ -4,10 +4,17 @@
     "title": "Bounded integer money",
     "status": "implemented",
     "scope": "numeric",
-    "formula": "money := integer cents; |money| <= 10^13",
+    "formula": "money := integer cents; abs(money) <= 10^13",
     "summary": "Money is represented as bounded bigint cents and serialized as canonical decimal strings.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-NUM-02",
@@ -16,8 +23,15 @@
     "scope": "numeric",
     "formula": "mulDiv(a,b,d,mode) := round_mode((a*b)/d), d > 0",
     "summary": "Products and quotients use one BigInt routine with a named rounding mode.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-MODE-01",
@@ -26,8 +40,15 @@
     "scope": "authorization",
     "formula": "claim_sheet => no evidence, reconciliation, or report command",
     "summary": "User-entered claim sheets cannot cross into evidence reconciliation or report generation.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-FIX-01",
@@ -36,8 +57,15 @@
     "scope": "fixtures",
     "formula": "full evidence flow => synthetic fixture only",
     "summary": "The public evidence workflow is structurally limited to the six versioned synthetic scenarios.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-REPORT-01",
@@ -46,8 +74,15 @@
     "scope": "report",
     "formula": "fingerprint := SHA-256(canonical snapshot without fingerprint)",
     "summary": "A fingerprint identifies snapshot content; it is not a signature or proof of authenticity.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-MATCH-01",
@@ -56,8 +91,15 @@
     "scope": "reconciliation",
     "formula": "match key := category + counterparty + form + year",
     "summary": "Evidence matching will use explicit keys and will return ambiguity instead of guessing.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-VAR-01",
@@ -66,8 +108,15 @@
     "scope": "reconciliation",
     "formula": "variance := claim - evidence",
     "summary": "Variance will preserve direction so a claim overstatement cannot be confused with an understatement.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-TOL-01",
@@ -76,8 +125,15 @@
     "scope": "reconciliation",
     "formula": "tolerance := max(absolute floor, round(|evidence| * ppm / 10^6))",
     "summary": "Every comparison will expose the signed variance, threshold, rounding mode, and rule identifier.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-BRIDGE-01",
@@ -86,8 +142,15 @@
     "scope": "reconciliation",
     "formula": "claims - evidence = net + unmatched claims - unmatched evidence",
     "summary": "Unmatched amounts will remain visible and the engine will throw rather than force a bridge to zero.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   },
   {
     "id": "EP-PROV-01",
@@ -96,7 +159,14 @@
     "scope": "provenance",
     "formula": "provenance(derived) := minimum(provenance(inputs))",
     "summary": "A derived figure will never imply stronger support than its weakest input.",
-    "forms": ["schedule_c", "1120_s"],
-    "years": [2023, 2024, 2025]
+    "forms": [
+      "schedule_c",
+      "1120_s"
+    ],
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
   }
 ]
