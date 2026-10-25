@@ -200,3 +200,5 @@ export function getFixture(id: FixtureId): SyntheticFixture {
 }
 
 export { FIXTURE_IDS };
+
+export * from "./domain";
