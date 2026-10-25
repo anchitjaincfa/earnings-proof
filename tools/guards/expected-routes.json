@@ -1,1 +1,23 @@
-{"exact":["/","/404"],"allowedPrefixes":[]}
+{
+  "exact": [
+    "/",
+    "/404",
+    "/how-it-works",
+    "/methodology",
+    "/methodology/provenance",
+    "/methodology/rounding",
+    "/security",
+    "/limitations",
+    "/privacy",
+    "/waitlist",
+    "/app",
+    "/app/new",
+    "/app/fixtures",
+    "/app/deal/claims",
+    "/app/deal/evidence",
+    "/app/deal/reconcile",
+    "/app/deal/report",
+    "/app/deal/history"
+  ],
+  "allowedPrefixes": []
+}

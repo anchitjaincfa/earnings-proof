@@ -1,0 +1,1 @@
+import{DealShell}from"../../../../components/deal-shell";import{HistoryView}from"../../../../components/scenario-views";export default function Page(){return <DealShell active="history"><HistoryView/></DealShell>}
