@@ -15118,5 +15118,37 @@
     "expected": "5",
     "id": "a9-b3-d5-half_even",
     "mode": "half_even"
+  },
+  {
+    "a": "10000000000000",
+    "b": "1000000000",
+    "d": "1000000",
+    "expected": "10000000000000000",
+    "id": "max-cents-max-rate",
+    "mode": "half_up"
+  },
+  {
+    "a": "-10000000000000",
+    "b": "1000000000",
+    "d": "1000000",
+    "expected": "-10000000000000000",
+    "id": "negative-max-cents-max-rate",
+    "mode": "half_even"
+  },
+  {
+    "a": "9999999999999",
+    "b": "-1000000000",
+    "d": "1000000",
+    "expected": "-9999999999999000",
+    "id": "large-negative-multiplier",
+    "mode": "floor"
+  },
+  {
+    "a": "9999999999999",
+    "b": "5",
+    "d": "2",
+    "expected": "24999999999998",
+    "id": "large-half-even-tie",
+    "mode": "half_even"
   }
 ]
