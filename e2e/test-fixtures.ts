@@ -44,4 +44,4 @@ export const test = base.extend<Fixtures>({
 });
 
 export { expect };
-export type { Page } from "@playwright/test";
+export type { Page, Request } from "@playwright/test";
