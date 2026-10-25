@@ -17,7 +17,7 @@ if (
 }
 const headers = new Map(
   (config.headers[0].headers ?? []).map(
-    (header) => [header.key, header.value] as const,
+    (header) => [header.key, header.value],
   ),
 );
 const required = new Map([
