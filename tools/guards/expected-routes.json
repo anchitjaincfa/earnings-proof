@@ -17,7 +17,10 @@
     "/app/deal/evidence",
     "/app/deal/reconcile",
     "/app/deal/report",
-    "/app/deal/history"
+    "/app/deal/history",
+    "/methodology/rules/2023",
+    "/methodology/rules/2024",
+    "/methodology/rules/2025"
   ],
   "allowedPrefixes": []
 }
