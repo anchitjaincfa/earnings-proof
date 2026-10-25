@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "wrong-form-year",
+  "fixtureCode": "SYN-0006",
+  "synthetic": true,
+  "title": "Atlas Field Repair (Synthetic)",
+  "subtitle": "An unsupported form-year is refused rather than approximated.",
+  "formKind": "schedule_c",
+  "formYear": 2025,
+  "accountingBasis": "cash",
+  "ruleSet": {
+    "id": "syn-unsupported-2025",
+    "version": "0.0.0",
+    "absTolCents": "0",
+    "relTolPpm": "0",
+    "rounding": "half_even"
+  },
+  "claims": [
+    {
+      "id": "SYN-C-6001",
+      "category": "revenue",
+      "counterpartyKey": "all",
+      "label": "Gross receipts",
+      "amountCents": "39200000",
+      "basis": "cash"
+    }
+  ],
+  "documents": [
+    {
+      "id": "SYN-D-6001",
+      "kind": "tax_return",
+      "issuerKey": "synthetic-tax-agency",
+      "independenceGroup": "government-copy",
+      "basis": "cash",
+      "facts": [
+        {
+          "id": "SYN-F-6001",
+          "category": "revenue",
+          "counterpartyKey": "all",
+          "label": "Gross receipts",
+          "amountCents": "39200000",
+          "locator": "Unsupported synthetic form-year"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "refused",
+    "matchedCount": 0,
+    "issueCount": 1,
+    "reason": "unsupported_form_year"
+  }
+}
