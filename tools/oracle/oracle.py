@@ -37,19 +37,24 @@ def round_fraction(value: Fraction, mode: str) -> int:
     raise ValueError(f"unknown mode: {mode}")
 
 def generate() -> list[dict[str, str]]:
-    cases = json.loads((ROOT / "cases.json").read_text())
-    return [
-        {
-            **case,
-            "expected": str(
-                round_fraction(
-                    Fraction(int(case["a"]) * int(case["b"]), int(case["d"])),
-                    case["mode"],
-                )
-            ),
-        }
-        for case in cases
-    ]
+    grid = json.loads((ROOT / "cases.json").read_text())
+    vectors: list[dict[str, str]] = []
+    for a in grid["a"]:
+        for b in grid["b"]:
+            for d in grid["d"]:
+                for mode in grid["modes"]:
+                    value = Fraction(int(a) * int(b), int(d))
+                    vectors.append(
+                        {
+                            "id": f"a{a}-b{b}-d{d}-{mode}",
+                            "a": a,
+                            "b": b,
+                            "d": d,
+                            "mode": mode,
+                            "expected": str(round_fraction(value, mode)),
+                        }
+                    )
+    return vectors
 
 if __name__ == "__main__":
     generated = generate()
@@ -59,5 +64,9 @@ if __name__ == "__main__":
         if current != encoded:
             print("oracle vectors are stale", file=sys.stderr)
             sys.exit(1)
+        if len(generated) != 1890:
+            print(f"oracle grid unexpectedly has {len(generated)} vectors", file=sys.stderr)
+            sys.exit(1)
+        print("numeric oracle: 1890 exhaustive grid vectors match")
     else:
         print(encoded, end="")
