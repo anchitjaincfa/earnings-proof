@@ -9,18 +9,24 @@ status: implemented
 The repository contains exactly three workspace packages:
 
 1. packages/domain: pure TypeScript contracts, exact numeric operations, event
-   reduction, fingerprints, report snapshots, and the methodology catalog.
+   reduction, deterministic reconciliation, fingerprints, report snapshots,
+   and the methodology catalog.
 2. packages/fixtures: six synthetic scenario records and runtime validation.
 3. apps/web: a Next.js static export with no ingestion route.
 
+Methodology pages import the domain catalog. The rest of the website must not
+be described as consuming domain events, reconciliation, or report generation
+until the separately reviewed app-integration workstream is merged.
+
 Domain state is reconstructed from append-only events. Commands carry an
-expected sequence and command identifier. Snapshot fingerprints use SHA-256
-over the pinned canonical profile; timestamps are excluded from hashed domain
-content.
+expected sequence and command identifier. Reconciliation exposes signed
+variance, named tolerance, provenance, unmatched and unresolved amounts, and a
+no-plug bridge. Snapshot fingerprints use domain-separated SHA-256 over the
+pinned canonical profile; timestamps are excluded from hashed domain content.
 
 CI enforces workspace count, source boundaries, CSP policy, expected routes,
-fixture and numeric tests, independent Python oracles, and static output
-guards.
+fixture and numeric tests, reconciliation tests, independent Python oracles,
+documentation drift controls, and static output guards.
 
 ## Planned triggers
 
