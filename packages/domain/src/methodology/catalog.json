@@ -6,14 +6,23 @@
     "scope": "numeric",
     "formula": "money := integer cents; abs(money) <= 10^13",
     "summary": "Money is represented as bounded bigint cents and serialized as canonical decimal strings.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
@@ -23,14 +32,23 @@
     "scope": "numeric",
     "formula": "mulDiv(a,b,d,mode) := round_mode((a×b)/d), d > 0",
     "summary": "Products and quotients use one BigInt routine with a named rounding mode.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
@@ -40,14 +58,23 @@
     "scope": "authorization",
     "formula": "claim_sheet => no evidence, reconciliation, or report command",
     "summary": "User-entered claim sheets cannot cross into evidence reconciliation or report generation.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
@@ -57,14 +84,23 @@
     "scope": "fixtures",
     "formula": "full evidence flow => synthetic fixture only",
     "summary": "The public evidence workflow is structurally limited to the six versioned synthetic scenarios.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
@@ -74,99 +110,153 @@
     "scope": "report",
     "formula": "fingerprint := SHA-256(\"earnings-proof/report/v1\\\\n\" + canonicalize_v2(snapshot without fingerprint))",
     "summary": "A domain-separated SHA-256 fingerprint identifies snapshot content under EP-JCS-with-tagged-bigints/v2; it is not a signature or authenticity proof.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
     "id": "EP-MATCH-01",
     "title": "Explicit-key matching",
-    "status": "planned",
+    "status": "implemented",
     "scope": "reconciliation",
     "formula": "match key := category + counterparty + form + year",
-    "summary": "Evidence matching will use explicit keys and will return ambiguity instead of guessing.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "summary": "Evidence matching uses explicit keys and returns ambiguity instead of guessing.",
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
     "id": "EP-VAR-01",
     "title": "Signed variance",
-    "status": "planned",
+    "status": "implemented",
     "scope": "reconciliation",
     "formula": "variance := claim - evidence",
-    "summary": "Variance will preserve direction so a claim overstatement cannot be confused with an understatement.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "summary": "Variance preserves direction so a claim overstatement cannot be confused with an understatement.",
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
     "id": "EP-TOL-01",
     "title": "Visible tolerance",
-    "status": "planned",
+    "status": "implemented",
     "scope": "reconciliation",
     "formula": "tolerance := max(absolute floor, round(abs(evidence) × ppm / 10^6))",
-    "summary": "Every comparison will expose the signed variance, threshold, rounding mode, and rule identifier.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "summary": "Every numeric comparison exposes the signed variance, threshold, rounding mode, and category rule identifier.",
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
     "id": "EP-BRIDGE-01",
     "title": "No residual plugging",
-    "status": "planned",
+    "status": "implemented",
     "scope": "reconciliation",
-    "formula": "claims - evidence = net + unmatched claims - unmatched evidence",
-    "summary": "Unmatched amounts will remain visible and the engine will throw rather than force a bridge to zero.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "formula": "claims - evidence = net + unmatched claims - unmatched evidence + unresolved claims - unresolved evidence - excluded evidence",
+    "summary": "Raw claim and evidence cents reconcile through named matched, unmatched, unresolved, and excluded bridge lines; the engine throws on any residual.",
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   },
   {
     "id": "EP-PROV-01",
     "title": "Weakest-input provenance",
-    "status": "planned",
+    "status": "implemented",
     "scope": "provenance",
     "formula": "provenance(derived) := minimum(provenance(inputs))",
-    "summary": "A derived figure will never imply stronger support than its weakest input.",
-    "forms": [
-      "schedule_c",
-      "1120_s"
-    ],
-    "years": [
-      2023,
-      2024,
-      2025
+    "summary": "A derived reconciliation result never implies stronger support than its weakest input.",
+    "formYears": [
+      {
+        "formKind": "schedule_c",
+        "formYear": 2023
+      },
+      {
+        "formKind": "schedule_c",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2024
+      },
+      {
+        "formKind": "1120_s",
+        "formYear": 2025
+      }
     ]
   }
 ]
