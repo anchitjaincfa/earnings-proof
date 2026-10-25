@@ -3,28 +3,117 @@
   "id": "clean-match",
   "fixtureCode": "SYN-0001",
   "synthetic": true,
-  "title": "Harbor Bicycle Service",
+  "title": "Harbor Bicycle Service (Synthetic)",
   "subtitle": "Every claim ties exactly across independent synthetic records.",
   "formKind": "1120_s",
   "formYear": 2024,
   "accountingBasis": "accrual",
-  "ruleSet": {"id":"syn-1120s-2024","version":"1.0.0","absTolCents":"5000","relTolPpm":"1000","rounding":"half_even"},
+  "ruleSet": {
+    "id": "syn-1120s-2024",
+    "version": "1.0.0",
+    "absTolCents": "5000",
+    "relTolPpm": "1000",
+    "rounding": "half_even"
+  },
   "claims": [
-    {"id":"SYN-C-1001","category":"revenue","counterpartyKey":"all","label":"Gross revenue","amountCents":"126400000","basis":"accrual"},
-    {"id":"SYN-C-1002","category":"owner_comp","counterpartyKey":"principal","label":"Officer compensation","amountCents":"12000000","basis":"accrual"},
-    {"id":"SYN-C-1003","category":"rent","counterpartyKey":"facility","label":"Facility rent","amountCents":"8400000","basis":"accrual"},
-    {"id":"SYN-C-1004","category":"legal","counterpartyKey":"counsel","label":"One-time legal expense","amountCents":"800000","basis":"accrual"}
+    {
+      "id": "SYN-C-1001",
+      "category": "revenue",
+      "counterpartyKey": "all",
+      "label": "Gross revenue",
+      "amountCents": "126400000",
+      "basis": "accrual"
+    },
+    {
+      "id": "SYN-C-1002",
+      "category": "owner_comp",
+      "counterpartyKey": "principal",
+      "label": "Officer compensation",
+      "amountCents": "12000000",
+      "basis": "accrual"
+    },
+    {
+      "id": "SYN-C-1003",
+      "category": "rent",
+      "counterpartyKey": "facility",
+      "label": "Facility rent",
+      "amountCents": "8400000",
+      "basis": "accrual"
+    },
+    {
+      "id": "SYN-C-1004",
+      "category": "legal",
+      "counterpartyKey": "counsel",
+      "label": "One-time legal expense",
+      "amountCents": "800000",
+      "basis": "accrual"
+    }
   ],
   "documents": [
-    {"id":"SYN-D-1001","kind":"profit_and_loss","issuerKey":"ledger","independenceGroup":"seller-books","basis":"accrual","facts":[
-      {"id":"SYN-F-1001","category":"revenue","counterpartyKey":"all","label":"Gross revenue","amountCents":"126400000","locator":"P&L · Revenue"},
-      {"id":"SYN-F-1002","category":"owner_comp","counterpartyKey":"principal","label":"Officer compensation","amountCents":"12000000","locator":"P&L · Payroll"},
-      {"id":"SYN-F-1003","category":"rent","counterpartyKey":"facility","label":"Facility rent","amountCents":"8400000","locator":"P&L · Occupancy"},
-      {"id":"SYN-F-1004","category":"legal","counterpartyKey":"counsel","label":"Legal expense","amountCents":"800000","locator":"P&L · Professional fees"}
-    ]},
-    {"id":"SYN-D-1002","kind":"tax_return","issuerKey":"synthetic-tax-agency","independenceGroup":"government-copy","basis":"accrual","facts":[
-      {"id":"SYN-F-1005","category":"revenue","counterpartyKey":"all","label":"Gross receipts","amountCents":"126400000","locator":"1120-S · synthetic line 1a"}
-    ]}
+    {
+      "id": "SYN-D-1001",
+      "kind": "profit_and_loss",
+      "issuerKey": "ledger",
+      "independenceGroup": "seller-books",
+      "basis": "accrual",
+      "facts": [
+        {
+          "id": "SYN-F-1001",
+          "category": "revenue",
+          "counterpartyKey": "all",
+          "label": "Gross revenue",
+          "amountCents": "126400000",
+          "locator": "P&L · Revenue"
+        },
+        {
+          "id": "SYN-F-1002",
+          "category": "owner_comp",
+          "counterpartyKey": "principal",
+          "label": "Officer compensation",
+          "amountCents": "12000000",
+          "locator": "P&L · Payroll"
+        },
+        {
+          "id": "SYN-F-1003",
+          "category": "rent",
+          "counterpartyKey": "facility",
+          "label": "Facility rent",
+          "amountCents": "8400000",
+          "locator": "P&L · Occupancy"
+        },
+        {
+          "id": "SYN-F-1004",
+          "category": "legal",
+          "counterpartyKey": "counsel",
+          "label": "Legal expense",
+          "amountCents": "800000",
+          "locator": "P&L · Professional fees"
+        }
+      ]
+    },
+    {
+      "id": "SYN-D-1002",
+      "kind": "tax_return",
+      "issuerKey": "synthetic-tax-agency",
+      "independenceGroup": "government-copy",
+      "basis": "accrual",
+      "facts": [
+        {
+          "id": "SYN-F-1005",
+          "category": "revenue",
+          "counterpartyKey": "all",
+          "label": "Gross receipts",
+          "amountCents": "126400000",
+          "locator": "1120-S · synthetic line 1a"
+        }
+      ]
+    }
   ],
-  "expected":{"outcome":"clean","matchedCount":4,"issueCount":0,"netVarianceCents":"0","grossVarianceCents":"0"}
+  "expected": {
+    "outcome": "clean",
+    "matchedCount": 4,
+    "issueCount": 0,
+    "netVarianceCents": "0",
+    "grossVarianceCents": "0"
+  }
 }
