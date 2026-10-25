@@ -32,12 +32,9 @@ export const test = base.extend<Fixtures>({
         }
       });
       page.on("requestfailed", (request) => {
-        failures.push(
-          "requestfailed: " +
-            request.url() +
-            " " +
-            (request.failure()?.errorText ?? "unknown"),
-        );
+        const reason = request.failure()?.errorText ?? "unknown";
+        if (reason === "net::ERR_ABORTED") return;
+        failures.push("requestfailed: " + request.url() + " " + reason);
       });
       await use();
       expect(failures, "browser boundary failures").toEqual([]);

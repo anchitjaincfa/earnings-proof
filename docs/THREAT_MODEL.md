@@ -21,6 +21,8 @@ confidential record is processed.
 | A guard passes without checking work | Known-good and seeded-bad controls plus nonzero scan assertions |
 | A future route weakens the boundary  | Exact static-route allowlist and post-build scan                |
 
+Tab-local event logs are fixture-bound. Replay verification rejects and regenerates logs that are swapped, truncated, or edited.
+
 ## Planned pilot threats
 
 Untrusted PDFs, parser escape, cross-tenant access, prompt injection,
