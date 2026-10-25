@@ -8,3 +8,4 @@ export * from "./report/snapshot";
 
 export * from "./events/integrity";
 export * from "./money";
+export * from "./methodology/catalog";
