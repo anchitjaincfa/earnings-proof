@@ -9,7 +9,6 @@ import {
   reconcile,
   validateReconciliationOutput,
   type AccountingBasis,
-  type Cents,
   type ClaimId,
   type ClaimLine,
   type DealId,
@@ -19,7 +18,6 @@ import {
   type EvidenceFact,
   type FactId,
   type Ppm,
-  type Provenance,
   type RoundingMode,
   type RuleSet,
 } from "../src/index";
