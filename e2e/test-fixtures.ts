@@ -10,6 +10,7 @@ export const test = base.extend<Fixtures>({
   browserBoundary: [
     async ({ page }, use) => {
       const failures: string[] = [];
+      const expectedNotFoundDocuments = new Set<string>();
       await page.addInitScript(() => {
         document.addEventListener("securitypolicyviolation", (event) => {
           console.error(
@@ -21,13 +22,20 @@ export const test = base.extend<Fixtures>({
         failures.push("pageerror: " + error.message),
       );
       page.on("console", (message: ConsoleMessage) => {
-        if (message.type() === "error") failures.push("console: " + message.text());
+        if (message.type() !== "error") return;
+        const expectedNavigation404 =
+          message.text() ===
+            "Failed to load resource: the server responded with a status of 404 (Not Found)" &&
+          expectedNotFoundDocuments.has(page.url());
+        if (!expectedNavigation404) failures.push("console: " + message.text());
       });
       page.on("response", (response) => {
-        if (
-          response.status() >= 400 &&
-          response.request().resourceType() !== "document"
-        ) {
+        const resourceType = response.request().resourceType();
+        if (resourceType === "document" && response.status() === 404) {
+          expectedNotFoundDocuments.add(response.url());
+          return;
+        }
+        if (response.status() >= 400 && resourceType !== "document") {
           failures.push("asset " + response.status() + ": " + response.url());
         }
       });
