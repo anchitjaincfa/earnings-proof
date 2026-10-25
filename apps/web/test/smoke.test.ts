@@ -1,1 +1,1 @@
-import test from"node:test";import assert from"node:assert/strict";test("web test runner is active",()=>assert.equal(1+1,2));
+import test from"node:test";import assert from"node:assert/strict";import{SITE}from"../src/content/site";test("public copy makes the synthetic boundary explicit",()=>{assert.match(SITE.eyebrow,/SYNTHETIC/);assert.match(SITE.disclosure,/does not accept files/);assert.doesNotMatch(Object.values(SITE).join(" "),/guaranteed|certified|lender-ready/i)});

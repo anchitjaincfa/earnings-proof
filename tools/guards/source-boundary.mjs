@@ -1,1 +1,1 @@
-import{scan}from"./lib.mjs";import{SOURCE_BOUNDARY_PATTERNS}from"./policy.mjs";const r=await scan(["apps/web/src"],SOURCE_BOUNDARY_PATTERNS);if(r.hits.length){console.error(r.hits);process.exit(1)}console.log("source-boundary:",r.scanned,"first-party files clean")
+import{scan}from"./lib.mjs";import{SOURCE_BOUNDARY_PATTERNS}from"./policy.mjs";const roots=["apps/web/src","packages/domain/src","packages/fixtures/src"];const r=await scan(roots,SOURCE_BOUNDARY_PATTERNS);if(r.hits.length){console.error(r.hits);process.exit(1)}console.log("source-boundary roots:",r.rootCounts)
