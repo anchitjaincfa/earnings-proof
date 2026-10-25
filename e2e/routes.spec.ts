@@ -33,7 +33,7 @@ for (const route of [
   test("forbidden route is absent: " + route, async ({ page }) => {
     const response = await page.goto(route);
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { name: /page is not in the build/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /page is not in the evidence set/i })).toBeVisible();
   });
 }
 
@@ -68,11 +68,11 @@ test("explicit and missing 404 routes use the application 404 document", async (
   let response = await page.goto("/404.html");
   expect(response?.status()).toBe(200);
   await expect(
-    page.getByRole("heading", { name: /page is not in the build/i }),
+    page.getByRole("heading", { name: /page is not in the evidence set/i }),
   ).toBeVisible();
   response = await page.goto("/definitely-not-exported/");
   expect(response?.status()).toBe(404);
   await expect(
-    page.getByRole("heading", { name: /page is not in the build/i }),
+    page.getByRole("heading", { name: /page is not in the evidence set/i }),
   ).toBeVisible();
 });
