@@ -97,6 +97,24 @@ const evidenceAmount = (
     ? facts[0]!.amount
     : sumFacts(facts);
 
+export const reconciliationEvidenceAmount = (
+  state: DealState,
+  result: ReconciliationResult,
+  ruleSet: RuleSet,
+): Cents => {
+  const selected = result.factIds.map((id) => {
+    const fact = state.facts.find((candidate) => candidate.id === id);
+    if (!fact) throw new Error("UNKNOWN_RESULT_FACT");
+    return fact;
+  });
+  if (!("claimId" in result) || !result.claimId) return sumFacts(selected);
+  const claim = state.claims.find((candidate) => candidate.id === result.claimId);
+  const rule = ruleSet.categories.find(
+    (candidate) => candidate.category === claim?.key.category,
+  );
+  return evidenceAmount(state, selected, rule?.aggregation ?? "sum");
+};
+
 const tolerance = (
   amount: Cents,
   rule: RuleSet["categories"][number],

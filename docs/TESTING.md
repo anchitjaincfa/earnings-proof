@@ -16,12 +16,9 @@ status: implemented
   positive and negative controls.
 - Static production build.
 
-## Added by this workstream
+## Cross-package integration
 
-The methodology catalog test enforces unique rule identifiers, valid
-form-year coverage, explicit statuses, and a frozen public boundary. The
-documentation guard compares every methodology rule identifier, formula, and
-status with the canonical JSON catalog.
+Integration tests execute every synthetic fixture through commands, reducer replay, reconciliation, and report generation. They verify scenario identity, statuses, totals, provenance, bridge completeness, fingerprints, refusal gates, session-log tamper handling, and public copy boundaries. The documentation guard also compares every methodology rule identifier, formula, and status with the canonical JSON catalog.
 
 ## Planned before a private pilot
 

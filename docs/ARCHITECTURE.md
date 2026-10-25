@@ -14,9 +14,7 @@ The repository contains exactly three workspace packages:
 2. packages/fixtures: six synthetic scenario records and runtime validation.
 3. apps/web: a Next.js static export with no ingestion route.
 
-Methodology pages import the domain catalog. The rest of the website must not
-be described as consuming domain events, reconciliation, or report generation
-until the separately reviewed app-integration workstream is merged.
+Methodology pages import the domain catalog. The application runs trusted synthetic fixtures through domain commands, deterministic reconciliation, report generation, and verified session-log replay. The static site has no application API or server-side deal store.
 
 Domain state is reconstructed from append-only events. Commands carry an
 expected sequence and command identifier. Reconciliation exposes signed

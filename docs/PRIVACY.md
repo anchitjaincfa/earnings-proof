@@ -8,8 +8,8 @@ status: implemented
 
 The public evidence scenarios contain synthetic records only. The site has no
 account, database, analytics script, or confidential-document input. Manual
-claim-sheet values remain in the browser session and are not sent through an
-application API. Hosting infrastructure may retain ordinary request metadata
+claim-sheet values and synthetic scenario event logs remain in the browser session and are not sent through an
+application API. Manual rows can be cleared in-product; synthetic logs expire with the tab session. Hosting infrastructure may retain ordinary request metadata
 under the hosting provider's policy.
 
 The waitlist uses a user-initiated email or copy-text fallback. It does not
