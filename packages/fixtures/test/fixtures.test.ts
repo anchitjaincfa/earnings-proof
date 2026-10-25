@@ -82,7 +82,8 @@ describe("synthetic fixture corpus", () => {
     assert.throws(() => validateFixture(badMoney), /supported range/);
 
     const duplicate = clone(base);
-    firstRecord(duplicate, "documents").id = firstRecord(duplicate, "claims").id;
+    const duplicateDocuments = duplicate.documents as Record<string, unknown>[];
+    duplicateDocuments[1]!.id = duplicateDocuments[0]!.id;
     assert.throws(() => validateFixture(duplicate), /duplicate id/);
 
     const real = clone(base);
