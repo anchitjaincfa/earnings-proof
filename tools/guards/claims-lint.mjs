@@ -1,0 +1,1 @@
+import{scan}from"./lib.mjs";const banned=[/tamper[- ]proof/iu,/bank[- ]grade/iu,/lender[- ]ready/iu,/secure upload/iu,/SOC 2/iu,/HIPAA/iu,/guaranteed/iu];const r=await scan(["apps/web/src","docs"],banned);if(r.hits.length){console.error(r.hits);process.exit(1)}console.log(`claims-lint: ${r.scanned} files clean`)

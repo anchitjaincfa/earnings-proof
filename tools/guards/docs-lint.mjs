@@ -1,0 +1,1 @@
+import{filesUnder}from"./lib.mjs";import{readFile}from"node:fs/promises";const files=(await filesUnder("docs")).filter(f=>f.endsWith(".md"));if(!files.length)throw new Error("No docs found");for(const f of files){const b=await readFile(f,"utf8");if(!/^---\nstatus: (implemented|planned|rejected)\n---/u.test(b)){console.error(`Missing status: ${f}`);process.exitCode=1}}

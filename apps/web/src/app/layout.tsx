@@ -1,0 +1,1 @@
+import type { Metadata } from "next"; import "./styles.css"; export const metadata:Metadata={title:"Earnings Proof",description:"A synthetic-first earnings reconciliation workspace."}; export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en"><body>{children}</body></html>}
