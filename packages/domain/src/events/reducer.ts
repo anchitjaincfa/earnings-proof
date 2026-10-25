@@ -15,7 +15,7 @@ export const reduceEvent=(previous:DealState,event:DomainEvent):DealState=>{
     case"EvidenceRecorded":return invalidate({...base,documents:upsert(previous.documents,event.document),facts:event.facts.reduce((all,f)=>upsert(all,f),previous.facts)});
     case"DocumentStateChanged":return invalidate({...base,documents:previous.documents.map((doc):EvidenceDocument=>doc.id===event.documentId?{...doc,state:event.to}:doc)});
     case"RuleSetSelected":return !previous.deal?base:invalidate({...base,deal:{...previous.deal,formKind:event.formKind,formYear:event.formYear,ruleSetId:event.ruleSetId}});
-    case"ReconciliationRun":return invalidate({...base,results:event.results,totals:event.totals});
+    case"ReconciliationRun":{const next={...base,results:event.results,totals:event.totals} as Record<string,unknown>;delete next.report;return next as unknown as DealState;}
     case"VarianceAnnotated":{const changed={...base,results:previous.results.map((r):ReconciliationResult=>r.id===event.resultId?{...r,annotation:{note:event.note,actor:"local_user",at:event.at}}:r)};const copy={...changed} as Record<string,unknown>;delete copy.report;return copy as unknown as DealState;}
     case"ReportGenerated":assertFingerprintSync(event.snapshot);return{...base,report:event.snapshot};
     case"DealReset":return{...initialDealState(),seq:event.seq,appliedCommandIds:applied};
