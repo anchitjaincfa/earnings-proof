@@ -3,23 +3,84 @@
   "id": "offsetting-variances",
   "fixtureCode": "SYN-0003",
   "synthetic": true,
-  "title": "Cedar Street Printworks",
+  "title": "Cedar Street Printworks (Synthetic)",
   "subtitle": "A zero net difference conceals two material opposing variances.",
   "formKind": "1120_s",
   "formYear": 2025,
   "accountingBasis": "accrual",
-  "ruleSet": {"id":"syn-1120s-2025","version":"1.0.0","absTolCents":"2500","relTolPpm":"500","rounding":"half_up"},
+  "ruleSet": {
+    "id": "syn-1120s-2025",
+    "version": "1.0.0",
+    "absTolCents": "2500",
+    "relTolPpm": "500",
+    "rounding": "half_up"
+  },
   "claims": [
-    {"id":"SYN-C-3001","category":"revenue","counterpartyKey":"retail","label":"Retail revenue","amountCents":"72500000","basis":"accrual"},
-    {"id":"SYN-C-3002","category":"revenue","counterpartyKey":"commercial","label":"Commercial revenue","amountCents":"42500000","basis":"accrual"},
-    {"id":"SYN-C-3003","category":"marketing","counterpartyKey":"agency","label":"Marketing refresh","amountCents":"2000000","basis":"accrual"}
+    {
+      "id": "SYN-C-3001",
+      "category": "revenue",
+      "counterpartyKey": "retail",
+      "label": "Retail revenue",
+      "amountCents": "72500000",
+      "basis": "accrual"
+    },
+    {
+      "id": "SYN-C-3002",
+      "category": "revenue",
+      "counterpartyKey": "commercial",
+      "label": "Commercial revenue",
+      "amountCents": "42500000",
+      "basis": "accrual"
+    },
+    {
+      "id": "SYN-C-3003",
+      "category": "marketing",
+      "counterpartyKey": "agency",
+      "label": "Marketing refresh",
+      "amountCents": "2000000",
+      "basis": "accrual"
+    }
   ],
   "documents": [
-    {"id":"SYN-D-3001","kind":"profit_and_loss","issuerKey":"ledger","independenceGroup":"seller-books","basis":"accrual","facts":[
-      {"id":"SYN-F-3001","category":"revenue","counterpartyKey":"retail","label":"Retail revenue","amountCents":"70000000","locator":"P&L · Retail"},
-      {"id":"SYN-F-3002","category":"revenue","counterpartyKey":"commercial","label":"Commercial revenue","amountCents":"45000000","locator":"P&L · Commercial"},
-      {"id":"SYN-F-3003","category":"marketing","counterpartyKey":"agency","label":"Marketing refresh","amountCents":"2000000","locator":"P&L · Marketing"}
-    ]}
+    {
+      "id": "SYN-D-3001",
+      "kind": "profit_and_loss",
+      "issuerKey": "ledger",
+      "independenceGroup": "seller-books",
+      "basis": "accrual",
+      "facts": [
+        {
+          "id": "SYN-F-3001",
+          "category": "revenue",
+          "counterpartyKey": "retail",
+          "label": "Retail revenue",
+          "amountCents": "70000000",
+          "locator": "P&L · Retail"
+        },
+        {
+          "id": "SYN-F-3002",
+          "category": "revenue",
+          "counterpartyKey": "commercial",
+          "label": "Commercial revenue",
+          "amountCents": "45000000",
+          "locator": "P&L · Commercial"
+        },
+        {
+          "id": "SYN-F-3003",
+          "category": "marketing",
+          "counterpartyKey": "agency",
+          "label": "Marketing refresh",
+          "amountCents": "2000000",
+          "locator": "P&L · Marketing"
+        }
+      ]
+    }
   ],
-  "expected":{"outcome":"offsetting","matchedCount":3,"issueCount":2,"netVarianceCents":"0","grossVarianceCents":"5000000"}
+  "expected": {
+    "outcome": "offsetting",
+    "matchedCount": 3,
+    "issueCount": 2,
+    "netVarianceCents": "0",
+    "grossVarianceCents": "5000000"
+  }
 }
