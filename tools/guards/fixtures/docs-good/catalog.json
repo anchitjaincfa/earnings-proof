@@ -1,0 +1,12 @@
+[
+  {
+    "id": "EP-NUM-01",
+    "status": "implemented",
+    "formula": "money := integer cents"
+  },
+  {
+    "id": "EP-VAR-01",
+    "status": "planned",
+    "formula": "variance := claim - evidence"
+  }
+]

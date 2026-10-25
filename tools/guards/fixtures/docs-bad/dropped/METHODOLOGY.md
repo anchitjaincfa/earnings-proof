@@ -1,0 +1,9 @@
+---
+status: implemented
+---
+
+# Methodology
+
+| Rule ID | Status | Formula |
+| --- | --- | --- |
+| EP-NUM-01 | implemented | money := integer cents |

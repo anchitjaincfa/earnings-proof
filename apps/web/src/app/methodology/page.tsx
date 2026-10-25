@@ -14,7 +14,7 @@ export default function Page() {
         <PageHeader
           kicker="OPEN METHOD"
           title="The rulebook sits beside the result."
-          lede="This catalog is imported from the same domain package used by the app. Each rule carries its implementation status; every table and scenario is synthetic demonstration material."
+          lede="This page imports the canonical domain catalog directly. Rule status reflects tested domain code; catalog rendering alone does not imply that every website flow is wired to the engine."
         />
         <div className="method-grid">
           <section>
@@ -27,38 +27,21 @@ export default function Page() {
                   <p>{rule.summary}</p>
                   <small>{rule.formula}</small>
                 </div>
-                <span
-                  className={
-                    rule.status === "implemented"
-                      ? "status status--implemented"
-                      : "status status--review"
-                  }
-                >
-                  {rule.status}
-                </span>
+                <span className={rule.status === "implemented" ? "status status--implemented" : "status status--review"}>{rule.status}</span>
               </article>
             ))}
           </section>
           <aside className="method-links">
             <h2>Read the details</h2>
-            <Link href="/methodology/rounding/">
-              <strong>Rounding and money</strong>
-              <span>Exact numeric behavior →</span>
-            </Link>
-            <Link href="/methodology/provenance/">
-              <strong>Provenance</strong>
-              <span>Implemented weakest-input propagation →</span>
-            </Link>
+            <Link href="/methodology/rounding/"><strong>Rounding and money</strong><span>Exact numeric behavior →</span></Link>
+            <Link href="/methodology/provenance/"><strong>Provenance</strong><span>Implemented weakest-input propagation →</span></Link>
             {[2023, 2024, 2025].map((year) => (
               <Link href={`/methodology/rules/${year}/`} key={year}>
-                <strong>{year} synthetic profile</strong>
-                <span>Rules and fixture coverage →</span>
+                <strong>{year} synthetic fixture coverage</strong>
+                <span>Rules, scenarios, and refusals →</span>
               </Link>
             ))}
-            <Link href="/limitations/">
-              <strong>Limitations</strong>
-              <span>What this build cannot conclude →</span>
-            </Link>
+            <Link href="/limitations/"><strong>Limitations</strong><span>What this build cannot conclude →</span></Link>
           </aside>
         </div>
       </main>
