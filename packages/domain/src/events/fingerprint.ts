@@ -2,8 +2,9 @@ import { CANONICALIZATION_PROFILE, FINGERPRINT_ALGORITHM, type FingerprintVerifi
 import { canonicalize } from "./canonical";
 
 const contentOf = (snapshot: ReportSnapshot): Omit<ReportSnapshot, "fingerprint"> => {
-  const { fingerprint: _fingerprint, ...content } = snapshot;
-  return content;
+  const copy = { ...snapshot } as Partial<ReportSnapshot>;
+  delete copy.fingerprint;
+  return copy as Omit<ReportSnapshot, "fingerprint">;
 };
 
 const sha256 = async (text: string): Promise<string> => {

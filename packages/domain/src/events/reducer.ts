@@ -10,8 +10,9 @@ const upsert = <T extends { readonly id: unknown }>(items: readonly T[], item: T
 };
 
 const stale = (state: DealState): DealState => {
-  const { report: _report, ...rest } = state;
-  return rest;
+  const copy = { ...state } as { report?: DealState["report"] } & DealState;
+  delete copy.report;
+  return copy;
 };
 
 export const reduceEvent = (previous: DealState, event: DomainEvent): DealState => {
