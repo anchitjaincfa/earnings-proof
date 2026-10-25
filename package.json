@@ -2,7 +2,9 @@
   "name": "earnings-proof-workspace",
   "private": true,
   "packageManager": "pnpm@10.18.3",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "pnpm --filter @earnings-proof/web build",
     "lint": "pnpm -r lint && pnpm guards",
@@ -11,9 +13,13 @@
     "format:check": "prettier --check README.md docs",
     "guards": "node tools/guards/tripwires.mjs && node tools/guards/workspace-guard.mjs . && node tools/guards/source-boundary.mjs && node tools/guards/claims-lint.mjs && node tools/guards/docs-lint.mjs && node tools/guards/csp-guard.mjs vercel.json",
     "postbuild": "node tools/guards/bundle-scan.mjs apps/web/out && node tools/guards/route-manifest.mjs apps/web/out tools/guards/expected-routes.json",
-    "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "e2e": "pnpm build && playwright test",
+    "e2e:ci": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
     "@eslint/js": "^9.38.0",
     "@types/node": "^22.18.0",
     "eslint": "^9.38.0",
