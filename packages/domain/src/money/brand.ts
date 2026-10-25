@@ -14,7 +14,14 @@ export class NumericRangeError extends RangeError {
   }
 }
 
+function requireBigInt(kind: "cents" | "ppm", value: unknown): asserts value is bigint {
+  if (typeof value !== "bigint") {
+    throw new TypeError(`${kind} value must be a bigint`);
+  }
+}
+
 export function cents(value: bigint): Cents {
+  requireBigInt("cents", value);
   if (value < -MAX_ABS_CENTS || value > MAX_ABS_CENTS) {
     throw new NumericRangeError("cents", value);
   }
@@ -22,6 +29,7 @@ export function cents(value: bigint): Cents {
 }
 
 export function ppm(value: bigint): Ppm {
+  requireBigInt("ppm", value);
   if (value < -MAX_ABS_PPM || value > MAX_ABS_PPM) {
     throw new NumericRangeError("ppm", value);
   }
