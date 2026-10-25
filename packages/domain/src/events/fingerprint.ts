@@ -21,7 +21,7 @@ export const sha256Hex = (text: string): string => {
   const bitLength = bytes.length * 8;
   bytes.push(0x80);
   while (bytes.length % 64 !== 56) bytes.push(0);
-  const high = Math.floor(bitLength / 0x100000000);
+  const high = (bitLength / 0x100000000) | 0;
   const low = bitLength >>> 0;
   for (let shift = 24; shift >= 0; shift -= 8) bytes.push((high >>> shift) & 255);
   for (let shift = 24; shift >= 0; shift -= 8) bytes.push((low >>> shift) & 255);
