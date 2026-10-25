@@ -1,0 +1,1 @@
+export const CLAIM_PATTERNS=[/tamper[- ]proof/iu,/bank[- ]grade/iu,/lender[- ]ready/iu,/secure upload/iu,/SOC 2/iu,/HIPAA/iu,/guaranteed/iu];export const SOURCE_BOUNDARY_PATTERNS=[/type=["']file["']/iu,/FileReader/u,/showOpenFilePicker/u,/webkitdirectory/u,/dataTransfer/u,/onDrop/u,/XMLHttpRequest/u,/sendBeacon/u,/fetch\s*\(/u];

@@ -1,0 +1,1 @@
+import test from"node:test";import assert from"node:assert/strict";import{FIXTURE_IDS}from"../src/index";test("six unique scenarios",()=>{assert.equal(FIXTURE_IDS.length,6);assert.equal(new Set(FIXTURE_IDS).size,6)});
