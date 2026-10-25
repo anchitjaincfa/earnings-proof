@@ -2,7 +2,7 @@ import { CANONICALIZATION_PROFILE, FINGERPRINT_ALGORITHM, type FingerprintVerifi
 import { canonicalize } from "./canonical";
 
 const contentOf = (snapshot: ReportSnapshot): Omit<ReportSnapshot, "fingerprint"> => {
-  const copy = { ...snapshot } as Partial<ReportSnapshot>;
+  const copy = { ...snapshot } as Record<string, unknown>;
   delete copy.fingerprint;
   return copy as Omit<ReportSnapshot, "fingerprint">;
 };
@@ -19,7 +19,7 @@ export const fingerprintVerifier: FingerprintVerifier = Object.freeze({
   algorithm: FINGERPRINT_ALGORITHM,
   profile: CANONICALIZATION_PROFILE,
   recompute: fingerprintContent,
-  async assertMatches(snapshot) {
+  async assertMatches(snapshot: ReportSnapshot) {
     if ((await fingerprintContent(contentOf(snapshot))) !== snapshot.fingerprint)
       throw new Error("REPORT_FINGERPRINT_MISMATCH");
   },
