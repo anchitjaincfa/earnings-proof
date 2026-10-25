@@ -1,14 +1,6 @@
-[
-  {"id":"positive-half-up","a":"5","b":"1","d":"2","mode":"half_up"},
-  {"id":"negative-half-up","a":"-5","b":"1","d":"2","mode":"half_up"},
-  {"id":"positive-half-even-down","a":"5","b":"1","d":"2","mode":"half_even"},
-  {"id":"positive-half-even-up","a":"7","b":"1","d":"2","mode":"half_even"},
-  {"id":"negative-half-even-down","a":"-5","b":"1","d":"2","mode":"half_even"},
-  {"id":"negative-half-even-up","a":"-7","b":"1","d":"2","mode":"half_even"},
-  {"id":"floor-negative","a":"-7","b":"1","d":"3","mode":"floor"},
-  {"id":"ceil-negative","a":"-7","b":"1","d":"3","mode":"ceil"},
-  {"id":"away-positive","a":"7","b":"1","d":"3","mode":"away"},
-  {"id":"trunc-negative","a":"-7","b":"1","d":"3","mode":"trunc"},
-  {"id":"large-safe-money","a":"9999999999999","b":"71250","d":"1000000","mode":"half_up"},
-  {"id":"exact-negative","a":"-12","b":"3","d":"4","mode":"half_even"}
-]
+{
+  "a": ["-9", "-7", "-5", "-1", "0", "1", "5", "7", "9"],
+  "b": ["-3", "-2", "-1", "0", "1", "2", "3"],
+  "d": ["1", "2", "3", "4", "5"],
+  "modes": ["away", "trunc", "floor", "ceil", "half_up", "half_even"]
+}
