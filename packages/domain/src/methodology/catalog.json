@@ -123,7 +123,7 @@
     "title": "Visible tolerance",
     "status": "planned",
     "scope": "reconciliation",
-    "formula": "tolerance := max(absolute floor, round(|evidence| * ppm / 10^6))",
+    "formula": "tolerance := max(absolute floor, round(abs(evidence) * ppm / 10^6))",
     "summary": "Every comparison will expose the signed variance, threshold, rounding mode, and rule identifier.",
     "forms": [
       "schedule_c",
