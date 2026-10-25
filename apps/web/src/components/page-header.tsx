@@ -1,2 +1,1 @@
-import type { ReactNode } from "react";
-export function PageHeader({kicker,title,lede,aside}:{kicker:string;title:string;lede:string;aside?:ReactNode}){return <section className="page-header"><div><p className="kicker">{kicker}</p><h1>{title}</h1><p className="lede">{lede}</p></div>{aside?<aside className="page-header__aside">{aside}</aside>:null}</section>}
+import type{ReactNode}from"react";export function PageHeader({kicker,title,lede,aside,level="h1"}:{kicker:string;title:string;lede:string;aside?:ReactNode;level?:"h1"|"h2"}){return <section className="page-header"><div><p className="kicker">{kicker}</p>{level==="h1"?<h1>{title}</h1>:<h2>{title}</h2>}<p className="lede">{lede}</p></div>{aside?<aside className="page-header__aside">{aside}</aside>:null}</section>}
