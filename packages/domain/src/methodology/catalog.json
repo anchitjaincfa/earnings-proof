@@ -21,7 +21,7 @@
     "title": "Explicit rational rounding",
     "status": "implemented",
     "scope": "numeric",
-    "formula": "mulDiv(a,b,d,mode) := round_mode((a*b)/d), d > 0",
+    "formula": "mulDiv(a,b,d,mode) := round_mode((a×b)/d), d > 0",
     "summary": "Products and quotients use one BigInt routine with a named rounding mode.",
     "forms": [
       "schedule_c",
@@ -123,7 +123,7 @@
     "title": "Visible tolerance",
     "status": "planned",
     "scope": "reconciliation",
-    "formula": "tolerance := max(absolute floor, round(abs(evidence) * ppm / 10^6))",
+    "formula": "tolerance := max(absolute floor, round(abs(evidence) × ppm / 10^6))",
     "summary": "Every comparison will expose the signed variance, threshold, rounding mode, and rule identifier.",
     "forms": [
       "schedule_c",
