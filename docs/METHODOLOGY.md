@@ -15,11 +15,11 @@ statuses must match the runtime catalog exactly.
 | EP-MODE-01   | implemented | claim_sheet => no evidence, reconciliation, or report command       |
 | EP-FIX-01    | implemented | full evidence flow => synthetic fixture only                        |
 | EP-REPORT-01 | implemented | fingerprint := SHA-256(canonical snapshot without fingerprint)      |
-| EP-MATCH-01  | planned     | match key := category + counterparty + form + year                  |
-| EP-VAR-01    | planned     | variance := claim - evidence                                        |
-| EP-TOL-01    | planned     | tolerance := max(absolute floor, round(abs(evidence) * ppm / 10^6)) |
-| EP-BRIDGE-01 | planned     | claims - evidence = net + unmatched claims - unmatched evidence     |
-| EP-PROV-01   | planned     | provenance(derived) := minimum(provenance(inputs))                  |
+| EP-MATCH-01  | implemented     | match key := category + counterparty + form + year                  |
+| EP-VAR-01    | implemented     | variance := claim - evidence                                        |
+| EP-TOL-01    | implemented     | tolerance := max(absolute floor, round(abs(evidence) * ppm / 10^6)) |
+| EP-BRIDGE-01 | implemented     | claims - evidence = net + unmatched claims - unmatched evidence + unresolved claims - unresolved evidence - excluded evidence     |
+| EP-PROV-01   | implemented     | provenance(derived) := minimum(provenance(inputs))                  |
 
 ## Interpretation
 

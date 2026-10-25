@@ -140,8 +140,8 @@
     "title": "No residual plugging",
     "status": "implemented",
     "scope": "reconciliation",
-    "formula": "claims - evidence = net + unmatched claims - unmatched evidence",
-    "summary": "Unmatched amounts will remain visible and the engine will throw rather than force a bridge to zero.",
+    "formula": "claims - evidence = net + unmatched claims - unmatched evidence + unresolved claims - unresolved evidence - excluded evidence",
+    "summary": "Raw claim and evidence cents reconcile through named matched, unmatched, unresolved, and excluded bridge lines; the engine throws on any residual.",
     "forms": [
       "schedule_c",
       "1120_s"

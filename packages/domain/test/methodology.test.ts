@@ -34,9 +34,20 @@ describe("methodology catalog", () => {
       METHODOLOGY_RULES.filter((rule) => rule.status === "implemented").map(
         (rule) => rule.id,
       ),
-      ["EP-NUM-01", "EP-NUM-02", "EP-MODE-01", "EP-FIX-01", "EP-REPORT-01"],
+      [
+        "EP-NUM-01",
+        "EP-NUM-02",
+        "EP-MODE-01",
+        "EP-FIX-01",
+        "EP-REPORT-01",
+        "EP-MATCH-01",
+        "EP-VAR-01",
+        "EP-TOL-01",
+        "EP-BRIDGE-01",
+        "EP-PROV-01",
+      ],
     );
-    assert.equal(ruleById("EP-MATCH-01")?.status, "planned");
+    assert.equal(ruleById("EP-MATCH-01")?.status, "implemented");
     assert.equal(ruleById("unknown"), undefined);
   });
 
