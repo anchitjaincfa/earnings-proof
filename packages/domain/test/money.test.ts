@@ -64,6 +64,10 @@ describe("mulDiv", () => {
 describe("money branding and arithmetic", () => {
   it("enforces supported bounds and derived overflow", () => {
     assert.equal(cents(MAX_ABS_CENTS), MAX_ABS_CENTS);
+    assert.throws(() => cents(1 as unknown as bigint), /must be a bigint/);
+    assert.throws(() => cents(Number.NaN as unknown as bigint), /must be a bigint/);
+    assert.throws(() => cents(1.5 as unknown as bigint), /must be a bigint/);
+    assert.throws(() => ppm(1 as unknown as bigint), /must be a bigint/);
     assert.equal(cents(-MAX_ABS_CENTS), -MAX_ABS_CENTS);
     assert.throws(() => cents(MAX_ABS_CENTS + 1n), /supported range/);
     assert.equal(ppm(MAX_ABS_PPM), MAX_ABS_PPM);
@@ -102,6 +106,10 @@ describe("parsing and formatting", () => {
     assert.equal(parseDollars("1,234.5"), 123_450n);
     assert.equal(parseDollars("-0.01"), -1n);
     assert.equal(parseDollars("-0"), 0n);
+    assert.equal(parseDollars("100,000,000,000.00"), MAX_ABS_CENTS);
+    assert.equal(parseDollars("-100,000,000,000.00"), -MAX_ABS_CENTS);
+    assert.throws(() => parseDollars("100,000,000,000.01"), /supported range/);
+    assert.throws(() => parseDollars("-100,000,000,000.01"), /supported range/);
     for (const invalid of [
       "01.00",
       "1,23.00",
@@ -120,6 +128,10 @@ describe("parsing and formatting", () => {
   it("round-trips canonical strings and rejects noncanonical values", () => {
     assert.equal(parseCanonicalCents("123"), 123n);
     assert.equal(parseCanonicalPpm("-125000"), -125_000n);
+    assert.equal(parseCanonicalPpm(MAX_ABS_PPM.toString()), MAX_ABS_PPM);
+    assert.equal(parseCanonicalPpm((-MAX_ABS_PPM).toString()), -MAX_ABS_PPM);
+    assert.throws(() => parseCanonicalPpm("-0"), /base-10/);
+    assert.throws(() => parseCanonicalPpm((MAX_ABS_PPM + 1n).toString()), /supported range/);
     for (const invalid of ["-0", "+1", "01", " 1", "1 ", "1.0"]) {
       assert.throws(() => parseCanonicalCents(invalid), /base-10/);
     }
