@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent fixture oracle for matching, tolerance, and no-plug summaries."""
 from __future__ import annotations
+from fractions import Fraction
 import json
 from pathlib import Path
 import sys
@@ -15,13 +16,47 @@ EXPECTED_IDS = {
     "missing-evidence",
     "wrong-form-year",
 }
+SUPPORTED_FORM_YEARS = {
+    ("schedule_c", 2023),
+    ("schedule_c", 2024),
+    ("1120_s", 2024),
+    ("1120_s", 2025),
+}
 
-def ceil_rate(amount: int, ppm: int) -> int:
-    product = abs(amount) * ppm
-    return (product + 999_999) // 1_000_000
+def trunc_fraction(value: Fraction) -> int:
+    magnitude = abs(value.numerator) // value.denominator
+    return -magnitude if value < 0 else magnitude
+
+def round_fraction(value: Fraction, mode: str) -> int:
+    quotient = trunc_fraction(value)
+    if value == quotient:
+        return quotient
+    away = quotient + (1 if value > 0 else -1)
+    if mode == "trunc":
+        return quotient
+    if mode == "away":
+        return away
+    if mode == "floor":
+        return value.numerator // value.denominator
+    if mode == "ceil":
+        return -((-value.numerator) // value.denominator)
+    delta = abs(value - quotient)
+    if mode == "half_up":
+        return away if delta >= Fraction(1, 2) else quotient
+    if mode == "half_even":
+        if delta > Fraction(1, 2):
+            return away
+        if delta < Fraction(1, 2):
+            return quotient
+        return quotient if quotient % 2 == 0 else away
+    raise ValueError(f"unsupported rounding mode: {mode}")
+
+def relative_tolerance(amount: int, ppm: int, mode: str) -> int:
+    return abs(round_fraction(Fraction(abs(amount) * ppm, 1_000_000), mode))
 
 def evaluate(fixture: dict) -> dict:
-    if "unsupported" in fixture["ruleSet"]["id"]:
+    form_year = (fixture["formKind"], fixture["formYear"])
+    if form_year not in SUPPORTED_FORM_YEARS:
         return {
             "outcome": "refused",
             "matchedCount": 0,
@@ -39,8 +74,10 @@ def evaluate(fixture: dict) -> dict:
 
     matched = issues = net = gross = 0
     ambiguous_present = False
-    abs_tol = int(fixture["ruleSet"]["absTolCents"])
-    rel_ppm = int(fixture["ruleSet"]["relTolPpm"])
+    rules = fixture["ruleSet"]
+    abs_tol = int(rules["absTolCents"])
+    rel_ppm = int(rules["relTolPpm"])
+    rounding = rules["rounding"]
     for claim in fixture["claims"]:
         key = (claim["category"], claim["counterpartyKey"])
         candidates = fact_map.get(key, [])
@@ -61,7 +98,7 @@ def evaluate(fixture: dict) -> dict:
         matched += 1
         evidence = candidates[0][0]
         variance = int(claim["amountCents"]) - evidence
-        tolerance = max(abs_tol, ceil_rate(evidence, rel_ppm))
+        tolerance = max(abs_tol, relative_tolerance(evidence, rel_ppm, rounding))
         net += variance
         gross += abs(variance)
         if abs(variance) > tolerance:
