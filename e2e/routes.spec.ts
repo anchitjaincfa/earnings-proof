@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 
 const policy = JSON.parse(
   readFileSync(
-    fileURLToPath(new URL("../tools/guards/expected-routes.json", import.meta.url)),
+    resolve(process.cwd(), "tools/guards/expected-routes.json"),
     "utf8",
   ),
 ) as { exact: readonly string[] };
