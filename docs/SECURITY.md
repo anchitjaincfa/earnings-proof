@@ -11,6 +11,7 @@ status: implemented
 - Claim-sheet mode is blocked from evidence, reconciliation, and report
   commands in the domain layer.
 - Full evidence views use versioned synthetic fixtures only.
+- Synthetic event logs are stored only in tab-scoped session storage. Replay re-verifies fixture identity, event sequence, reconciliation output, and report fingerprint; corrupt, truncated, swapped, or tampered logs are discarded and regenerated.
 - The content security policy restricts origins, framing, form actions, and
   browser capabilities.
 - CI includes positive and negative controls so a crashing or empty guard does

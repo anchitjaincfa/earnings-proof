@@ -16,12 +16,12 @@ commissioning professional diligence.
 - Six versioned synthetic scenarios spanning clean agreement, tolerance edges,
   offsetting differences, ambiguity, missing evidence, and unsupported
   form-year behavior.
-- A synthetic report view labeled as demonstration content.
+- Deterministic synthetic reconciliation, verified tab-local event replay, and a fingerprinted report view labeled as demonstration content.
 
 ## Planned
 
 A separate private pilot may add seller invitations, confidential-document
-handling, expert-reviewed form-year mappings, reconciliation, and outcome
+handling, expert-reviewed form-year mappings, real-record reconciliation, and outcome
 tracking only after its security, legal, and accuracy gates pass.
 
 ## Non-goals
