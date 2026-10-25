@@ -72,8 +72,8 @@
     "title": "Content fingerprint",
     "status": "implemented",
     "scope": "report",
-    "formula": "fingerprint := SHA-256(canonical snapshot without fingerprint)",
-    "summary": "A fingerprint identifies snapshot content; it is not a signature or proof of authenticity.",
+    "formula": "fingerprint := SHA-256(\"earnings-proof/report/v1\\\\n\" + canonicalize_v2(snapshot without fingerprint))",
+    "summary": "A domain-separated SHA-256 fingerprint identifies snapshot content under EP-JCS-with-tagged-bigints/v2; it is not a signature or authenticity proof.",
     "forms": [
       "schedule_c",
       "1120_s"

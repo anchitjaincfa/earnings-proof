@@ -16,12 +16,22 @@ status: implemented
 - CI includes positive and negative controls so a crashing or empty guard does
   not count as a passing guard.
 
+## CSP limitation
+
+The current static Next.js export permits `'unsafe-inline'` for scripts and
+styles. That materially weakens the CSP as an XSS mitigation even though other
+directives restrict origins and framing. Removing those allowances with
+nonces, hashes, or framework-supported external assets is a separate hardening
+gate before any confidential-data pilot. The present CSP must not be described
+as strict or sufficient for such a pilot.
+
 ## Planned private-pilot gates
 
 A pilot is a separate Vercel project and origin. Before confidential records
 are allowed it requires authentication, tenant isolation, retention and
 deletion behavior, isolated document parsing, model-vendor review, prompt
-injection controls, independent security review, and counsel-reviewed terms.
+injection controls, independent security review, CSP hardening, and
+counsel-reviewed terms.
 
 ## Non-goals
 
